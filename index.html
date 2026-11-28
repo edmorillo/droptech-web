@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
 
+    <link rel="stylesheet" href="css/pc-despiece.css">
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -78,6 +80,90 @@
             <div class="buttons">
                 <a href="#precios" class="btn-primary">Ver Lista de Precios</a>
                 <a href="#productos" class="btn-secondary">Ver Equipos y Accesorios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INTERACTIVA: DESPIECE PC GAMER -->
+    <section class="pcx-section" id="pc-gamer">
+        <div class="pcx-header reveal">
+            <span class="section-tag">Armado & Upgrades a Medida</span>
+            <h2>Explorá una PC Gamer por dentro</h2>
+            <p class="pcx-subtitle">Tocá el gabinete para desplegar los componentes y conocer cómo potenciamos cada pieza.</p>
+        </div>
+
+        <div class="pcx-controls">
+            <button type="button" id="pcx-btn-toggle" class="pcx-btn-toggle">
+                <i class="fa-solid fa-expand"></i> Explorar componentes
+            </button>
+        </div>
+
+        <div id="pcx-wrapper" class="pcx-wrapper">
+            <div id="pcx-stage" class="pcx-stage">
+                <div class="pcx-glow"></div>
+
+                <!-- Gabinete Central -->
+                <div id="pcx-core" class="pcx-core">
+                    <img src="assets/img/pc-gamer/gabinete.png" alt="PC Gamer Computadoras Lei" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="pcx-core-fallback">
+                        <i class="fa-solid fa-computer"></i>
+                        <span>PC Gamer</span>
+                    </div>
+                    <span class="pcx-hint"><i class="fa-solid fa-hand-pointer"></i> Tocá para desarmar</span>
+                </div>
+
+                <!-- Pieza 1: GPU -->
+                <div class="pcx-part" data-part="gpu">
+                    <img src="assets/img/pc-gamer/gpu.png" alt="Placa de Video" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="pcx-part-fallback"><i class="fa-solid fa-display"></i></div>
+                    <span class="pcx-part-tag">Placa de Video</span>
+                </div>
+
+                <!-- Pieza 2: CPU & Cooler -->
+                <div class="pcx-part" data-part="cpu">
+                    <img src="assets/img/pc-gamer/cpu.png" alt="Procesador y Refrigeración" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="pcx-part-fallback"><i class="fa-solid fa-microchip"></i></div>
+                    <span class="pcx-part-tag">Procesador & Cooler</span>
+                </div>
+
+                <!-- Pieza 3: RAM -->
+                <div class="pcx-part" data-part="ram">
+                    <img src="assets/img/pc-gamer/ram.png" alt="Memoria RAM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="pcx-part-fallback"><i class="fa-solid fa-memory"></i></div>
+                    <span class="pcx-part-tag">Memoria RAM</span>
+                </div>
+
+                <!-- Pieza 4: SSD -->
+                <div class="pcx-part" data-part="ssd">
+                    <img src="assets/img/pc-gamer/ssd.png" alt="Disco SSD NVMe" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="pcx-part-fallback"><i class="fa-solid fa-hard-drive"></i></div>
+                    <span class="pcx-part-tag">SSD NVMe M.2</span>
+                </div>
+
+                <!-- Pieza 5: Fuente -->
+                <div class="pcx-part" data-part="fuente">
+                    <img src="assets/img/pc-gamer/fuente.png" alt="Fuente de Alimentación" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="pcx-part-fallback"><i class="fa-solid fa-bolt"></i></div>
+                    <span class="pcx-part-tag">Fuente 80 Plus</span>
+                </div>
+            </div>
+
+            <!-- Píldoras de selección rápida -->
+            <div class="pcx-pills">
+                <button type="button" class="pcx-pill" data-part="gpu"><span class="pcx-dot"></span> Placa de Video</button>
+                <button type="button" class="pcx-pill" data-part="cpu"><span class="pcx-dot"></span> Procesador</button>
+                <button type="button" class="pcx-pill" data-part="ram"><span class="pcx-dot"></span> Memoria RAM</button>
+                <button type="button" class="pcx-pill" data-part="ssd"><span class="pcx-dot"></span> SSD NVMe</button>
+                <button type="button" class="pcx-pill" data-part="fuente"><span class="pcx-dot"></span> Fuente</button>
+            </div>
+
+            <!-- Caja de info al seleccionar una pieza -->
+            <div id="pcx-info-box" class="pcx-info-box">
+                <div class="pcx-info-text">
+                    <h4 id="pcx-info-title"></h4>
+                    <p id="pcx-info-desc"></p>
+                </div>
+                <a id="pcx-info-cta" href="#precios" class="pcx-info-cta">Ver más</a>
             </div>
         </div>
     </section>
@@ -427,6 +513,8 @@
     </footer>
 
     <script src="js/script.js"></script>
+
+    <script src="js/pc-despiece.js"></script>
 
     <!-- MOTOR PARA ARREGLAR EL SALTO DE PÁGINA (Volver a la tienda) -->
     <script>
