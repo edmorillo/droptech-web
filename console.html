@@ -835,9 +835,10 @@
                         <div class="form-group" style="background: rgba(0, 240, 255, 0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(0, 240, 255, 0.2);">
                             <label style="color: #00F0FF;"><i class="fa-solid fa-box-open"></i> Agregar Producto o Servicio</label>
                             <input type="text" id="buscador-producto-venta" placeholder="Buscar por nombre..." oninput="filtrarCatalogoVentas()" style="margin-bottom: 8px; background: #1E293B;">
-                            <select id="venta-producto" style="background: #1E293B; color: #fff; margin-bottom: 10px;">
+                            <select id="venta-producto" style="background: #1E293B; color: #fff; margin-bottom: 8px;">
                                 <option value="" disabled selected>Cargando catálogo...</option>
                             </select>
+                            <input type="text" id="venta-detalle" placeholder="Detalle opcional (Ej: Reemplazo de memoria RAM 8GB)" onkeydown="if(event.key==='Enter'){ event.preventDefault(); agregarAlCarritoVenta(); }" style="margin-bottom: 10px; background: #1E293B; font-size: 13px;">
                             <button type="button" onclick="agregarAlCarritoVenta()" class="btn" style="background: transparent; border: 1px solid #00F0FF; color: #00F0FF; padding: 10px;"><i class="fa-solid fa-plus"></i> Sumar al comprobante</button>
                         </div>
 
@@ -2477,28 +2478,70 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
         }
 
         // --- LÓGICA DEL CARRITO DE VENTAS ---
+        let editandoDetalleVentaIndex = null;
+
+        function escaparHTMLVenta(texto) {
+            return (texto || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function agregarAlCarritoVenta() {
             const idSeleccionado = document.getElementById('venta-producto').value;
             if (!idSeleccionado) return alert("Seleccioná un producto o servicio primero.");
             
             const producto = catalogoCompleto.find(p => p.id_cat === idSeleccionado);
             const precioEfvo = producto.precio;
-            const precioLista = Math.round(precioEfvo * 1.15); 
+            const precioLista = Math.round(precioEfvo * 1.15);
+            const detalle = document.getElementById('venta-detalle').value.trim();
 
             carritoVenta.push({
                 id_cat: idSeleccionado,
                 nombre: producto.nombre,
+                detalle: detalle,
                 precio_efvo: precioEfvo,
                 precio_lista: precioLista
             });
             
             document.getElementById('buscador-producto-venta').value = '';
+            document.getElementById('venta-detalle').value = '';
             filtrarCatalogoVentas();
+            renderizarCarritoVenta();
+        }
+
+        function editarDetalleCarritoVenta(index) {
+            editandoDetalleVentaIndex = index;
+            renderizarCarritoVenta();
+            const inputInline = document.getElementById(`input-detalle-venta-${index}`);
+            if (inputInline) {
+                inputInline.focus();
+                inputInline.select();
+            }
+        }
+
+        function guardarDetalleCarritoVenta(index) {
+            const inputInline = document.getElementById(`input-detalle-venta-${index}`);
+            if (inputInline && carritoVenta[index]) {
+                carritoVenta[index].detalle = inputInline.value.trim();
+            }
+            editandoDetalleVentaIndex = null;
+            renderizarCarritoVenta();
+        }
+
+        function cancelarDetalleCarritoVenta() {
+            editandoDetalleVentaIndex = null;
             renderizarCarritoVenta();
         }
 
         function quitarDelCarritoVenta(index) {
             carritoVenta.splice(index, 1);
+            if (editandoDetalleVentaIndex === index) {
+                editandoDetalleVentaIndex = null;
+            } else if (editandoDetalleVentaIndex !== null && editandoDetalleVentaIndex > index) {
+                editandoDetalleVentaIndex--;
+            }
             renderizarCarritoVenta();
         }
 
@@ -2536,13 +2579,32 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
                     }
                 }
 
+                const detalleTexto = item.detalle ? item.detalle.trim() : '';
+                let bloqueDetalleHTML = '';
+
+                if (editandoDetalleVentaIndex === index) {
+                    bloqueDetalleHTML = `
+                        <div style="display: flex; gap: 6px; margin-top: 6px; align-items: center;">
+                            <input type="text" id="input-detalle-venta-${index}" value="${escaparHTMLVenta(detalleTexto)}" placeholder="Ej: Reemplazo de memoria RAM" onkeydown="if(event.key==='Enter'){ event.preventDefault(); guardarDetalleCarritoVenta(${index}); } else if(event.key==='Escape'){ cancelarDetalleCarritoVenta(); }" style="padding: 6px 10px; font-size: 12px; background: #1E293B; border: 1px solid #00F0FF; border-radius: 6px; color: #fff; flex: 1;">
+                            <button type="button" class="btn-edit" style="background: rgba(0, 255, 102, 0.15); color: #00ff66; border-color: #00ff66; padding: 6px 10px;" onclick="guardarDetalleCarritoVenta(${index})" title="Guardar detalle"><i class="fa-solid fa-check"></i></button>
+                            <button type="button" class="btn-delete" style="padding: 6px 10px;" onclick="cancelarDetalleCarritoVenta()" title="Cancelar"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    `;
+                } else if (detalleTexto !== '') {
+                    bloqueDetalleHTML = `<div style="color: #94A3B8; font-size: 11.5px; margin-top: 3px; font-style: italic;">(${escaparHTMLVenta(detalleTexto)})</div>`;
+                }
+
                 tbody.innerHTML += `
                     <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                         <td style="color:#fff; font-weight:bold;">1</td>
-                        <td style="color:#00F0FF; font-size: 13px;">${item.nombre}</td>
+                        <td style="color:#00F0FF; font-size: 13px;">
+                            <div>${escaparHTMLVenta(item.nombre)}</div>
+                            ${bloqueDetalleHTML}
+                        </td>
                         <td style="color:#fff; font-weight:bold; text-align: right;">$${new Intl.NumberFormat('es-AR').format(item.precio_lista)}</td>
                         <td>
                             <div class="action-btns">
+                                <button type="button" class="btn-edit" onclick="editarDetalleCarritoVenta(${index})" title="Agregar o editar detalle"><i class="fa-solid fa-pen"></i></button>
                                 <button type="button" class="btn-delete" onclick="quitarDelCarritoVenta(${index})" title="Borrar"><i class="fa-solid fa-trash"></i></button>
                             </div>
                         </td>
@@ -2602,7 +2664,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
                 const payload = {
                     cliente: document.getElementById('venta-cliente').value,
                     contacto: contactoFinal,
-                    producto: JSON.stringify(carritoVenta), // Guardamos el carrito como JSON
+                    producto: JSON.stringify(carritoVenta), // Guardamos el carrito (incluyendo detalle) como JSON
                     precio_base: totalEfvo, // Total efectivo sin descuentos
                     medio_pago: document.getElementById('venta-pago').value,
                     estado_registro: 'activo'
@@ -2637,6 +2699,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
             const venta = ventasActuales.find(v => v.id === id);
             if (!venta) return;
             editandoVentaId = id;
+            editandoDetalleVentaIndex = null;
             
             document.getElementById('venta-cliente').value = venta.cliente;
             if (venta.contacto && venta.contacto.includes(':')) {
@@ -2654,7 +2717,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
                 // Si falla, es una venta vieja armada de forma manual
                 const precioEfvo = venta.precio_base;
                 const precioLista = Math.round(precioEfvo * 1.15);
-                carritoVenta = [{ nombre: venta.producto, precio_efvo: precioEfvo, precio_lista: precioLista }];
+                carritoVenta = [{ nombre: venta.producto, detalle: '', precio_efvo: precioEfvo, precio_lista: precioLista }];
             }
 
             document.getElementById('venta-pago').value = venta.medio_pago;
@@ -2673,6 +2736,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
 
         function cancelarEdicionVenta() {
             editandoVentaId = null;
+            editandoDetalleVentaIndex = null;
             document.getElementById('form-ventas').reset();
             carritoVenta = [];
             renderizarCarritoVenta();
@@ -2708,10 +2772,17 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
                     
                     try {
                         itemsTemp = JSON.parse(venta.producto);
-                        textoProducto = itemsTemp.length > 1 ? `<i class="fa-solid fa-boxes-stacked"></i> ${itemsTemp.length} ítems` : itemsTemp[0].nombre;
+                        if (itemsTemp.length > 1) {
+                            textoProducto = `<i class="fa-solid fa-boxes-stacked"></i> ${itemsTemp.length} ítems`;
+                        } else {
+                            const det = (itemsTemp[0].detalle && itemsTemp[0].detalle.trim() !== '')
+                                ? `<div style="color: #94A3B8; font-size: 11px; font-style: italic; margin-top: 2px;">(${escaparHTMLVenta(itemsTemp[0].detalle.trim())})</div>`
+                                : '';
+                            textoProducto = escaparHTMLVenta(itemsTemp[0].nombre) + det;
+                        }
                     } catch (e) {
                         itemsTemp = [{ nombre: venta.producto, precio_efvo: venta.precio_base, precio_lista: Math.round(venta.precio_base * 1.15) }];
-                        textoProducto = venta.producto;
+                        textoProducto = escaparHTMLVenta(venta.producto);
                     }
 
                     // Recalcular el total exacto que se cobró para mostrar en tabla
@@ -2729,7 +2800,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
                     tabla.innerHTML += `
                         <tr>
                             <td style="color:#94A3B8;">${fechaObj}</td>
-                            <td style="color:#fff; font-weight:600;">${venta.cliente}</td>
+                            <td style="color:#fff; font-weight:600;">${escaparHTMLVenta(venta.cliente)}</td>
                             <td style="font-size: 13px; color: #00F0FF;">${textoProducto}</td>
                             <td style="color:#00ff66; font-weight:700;">$${new Intl.NumberFormat('es-AR').format(totalCobrado)}</td>
                             <td>
@@ -2760,7 +2831,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
 
             let items = [];
             try { items = JSON.parse(venta.producto); } 
-            catch (e) { items = [{ nombre: venta.producto, precio_efvo: venta.precio_base, precio_lista: Math.round(venta.precio_base * 1.15) }]; }
+            catch (e) { items = [{ nombre: venta.producto, detalle: '', precio_efvo: venta.precio_base, precio_lista: Math.round(venta.precio_base * 1.15) }]; }
 
             let subtotalLista = 0; let subtotalEfvo = 0; let tieneDiagnostico = false;
             let precioDiagnosticoLista = 0; let precioDiagnosticoEfvo = 0; let bodyData = [];
@@ -2778,7 +2849,9 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
                 }
 
                 let unitarioStr = `$${new Intl.NumberFormat('es-AR').format(item.precio_lista)}`;
-                bodyData.push(['1', item.nombre, unitarioStr, unitarioStr]);
+                const detalleLimpio = item.detalle ? item.detalle.trim() : '';
+                const descripcionParaAlto = detalleLimpio !== '' ? `${item.nombre}\n(${detalleLimpio})` : item.nombre;
+                bodyData.push(['1', descripcionParaAlto, unitarioStr, unitarioStr]);
             });
 
             let bonificacionLista = (tieneDiagnostico && items.length > 1) ? precioDiagnosticoLista : 0;
@@ -2821,7 +2894,48 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
                 theme: 'grid',
                 headStyles: { fillColor: [23, 30, 44], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center' },
                 columnStyles: { 0: { halign: 'center', cellWidth: 18 }, 1: { halign: 'left' }, 2: { halign: 'right', cellWidth: 35 }, 3: { halign: 'right', cellWidth: 35 } },
-                styles: { fontSize: 10, cellPadding: 4 }
+                styles: { fontSize: 10, cellPadding: 4 },
+                willDrawCell: function(data) {
+                    if (data.section === 'body' && data.column.index === 1) {
+                        const item = items[data.row.index];
+                        if (item && item.detalle && item.detalle.trim() !== '') {
+                            data.cell.text = [];
+                        }
+                    }
+                },
+                didDrawCell: function(data) {
+                    if (data.section === 'body' && data.column.index === 1) {
+                        const item = items[data.row.index];
+                        if (item && item.detalle && item.detalle.trim() !== '') {
+                            const pad = 4;
+                            const maxWidth = data.cell.width - (pad * 2);
+                            const startX = data.cell.x + pad;
+                            const startY = data.cell.y + pad;
+
+                            // 1. Servicio principal (10pt normal)
+                            doc.setFont("helvetica", "normal");
+                            doc.setFontSize(10);
+                            doc.setTextColor(30, 30, 30);
+                            const lineasTitulo = doc.splitTextToSize(item.nombre, maxWidth);
+                            doc.text(lineasTitulo, startX, startY, { baseline: 'top' });
+
+                            // 2. Aclaración abajo entre paréntesis (8.5pt cursiva gris)
+                            const altoLineaTitulo = (10 / doc.internal.scaleFactor) * doc.getLineHeightFactor();
+                            const detalleY = startY + (lineasTitulo.length * altoLineaTitulo) + 1;
+
+                            doc.setFont("helvetica", "italic");
+                            doc.setFontSize(8.5);
+                            doc.setTextColor(110, 120, 135);
+                            const lineasDetalle = doc.splitTextToSize(`(${item.detalle.trim()})`, maxWidth);
+                            doc.text(lineasDetalle, startX, detalleY, { baseline: 'top' });
+
+                            // Restaurar fuente por prolijidad
+                            doc.setFont("helvetica", "normal");
+                            doc.setFontSize(10);
+                            doc.setTextColor(50, 50, 50);
+                        }
+                    }
+                }
             });
 
             let finalY = doc.lastAutoTable.finalY;

@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSolar — Energía Solar y Baterías sin Comprar Equipos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style id="coreStyles">
+        :root {
+            /* Editable CSS Variables via Live Studio */
+            --accent-day: #facc15;
+            --accent-day-rgb: 250, 204, 21;
+            --accent-day-text: #0f172a;
+
+            --accent-night: #34d399;
+            --accent-night-rgb: 52, 211, 153;
+            --accent-night-text: #06281e;
+
+            --bg-editorial: #fefce8;
+            --text-editorial: #0f172a;
+            --bg-petrol: #12292d;
+            --text-petrol: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            color: var(--text-editorial);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Dynamic Theme Classes */
+        .bg-editorial { background-color: var(--bg-editorial); color: var(--text-editorial); }
+        .bg-petrol { background-color: var(--bg-petrol); color: var(--text-petrol); }
+        .text-editorial { color: var(--text-editorial); }
+        
+        .bg-accent-day { background-color: var(--accent-day); color: var(--accent-day-text); }
+        .text-accent-day { color: var(--accent-day); }
+        .border-accent-day { border-color: var(--accent-day); }
+
+        .bg-accent-night { background-color: var(--accent-night); color: var(--accent-night-text); }
+        .text-accent-night { color: var(--accent-night); }
+        .border-accent-night { border-color: var(--accent-night); }
+
+        /* Frosted Glass Cards over Photography (Exact match to video 00:00 - 00:16) */
+        .frosted-glass-dark {
+            background: rgba(20, 28, 38, 0.62);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .frosted-glass-warm {
+            background: rgba(255, 250, 235, 0.22);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(250, 204, 21, 0.32);
+        }
+
+        /* Custom Sliders */
+        input[type=range].custom-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type=range].custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--slider-color, #34d399);
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+            cursor: grab;
+            transition: transform 0.15s ease;
+        }
+        input[type=range].custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        /* Mobile Frame Preview Simulator */
+        .viewport-mobile-wrapper {
+            max-width: 420px;
+            margin: 24px auto 40px auto;
+            border: 10px solid #1e293b;
+            border-radius: 44px;
+            box-shadow: 0 25px 70px -10px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(255,255,255,0.1);
+            overflow: hidden;
+            background: var(--bg-editorial);
+            position: relative;
+        }
+
+        /* Smooth transitions */
+        .theme-transition {
+            transition: background-color 0.45s ease, color 0.35s ease, border-color 0.35s ease, opacity 0.45s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- =====================================================================
+         ESTUDIO PERSONALIZADOR EN VIVO (SE OCULTA AL EXPORTAR O EN MODO LIMPIO)
+         ===================================================================== -->
+    <div id="studioToolbar" class="bg-slate-950/95 border-b border-white/15 text-white sticky top-0 z-50 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+            
+            <!-- Left: Studio Title & Drawer Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="toggleStudioDrawer()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-lg transition">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    <span>Personalizar Diseño & Marca</span>
+                </button>
+
+                <!-- Device Switcher: Celular vs Notebook -->
+                <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-white/10">
+                    <button id="btnViewDesktop" onclick="setDeviceView('desktop')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white transition">
+                        <i data-lucide="laptop" class="w-3.5 h-3.5"></i>
+                        <span class="hidden md:inline">Notebook</span>
+                    </button>
+                    <button id="btnViewMobile" onclick="setDeviceView('mobile')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                        <span class="hidden md:inline">Celular (Como el video)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center: Quick View Navigation (The 3 Views from the Video) -->
+            <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-white/10 text-xs">
+                <span class="text-slate-400 px-2 hidden xl:inline">Sección activa:</span>
+                <button onclick="switchPageView('calculadora')" id="tabCalcBtn" class="px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition">
+                    1. Calculadora Día/Noche
+                </button>
+                <button onclick="switchPageView('inicio')" id="tabHomeBtn" class="px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition">
+                    2. Inicio Editorial
+                </button>
+                <button onclick="switchPageView('planes')" id="tabPlansBtn" class="px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition">
+                    3. Planes ($100k vs $60k)
+                </button>
+            </div>
+
+            <!-- Right: Clean Mode & Download Portfolio HTML -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleCleanPreview(true)" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/15 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition" title="Ocultar barra para mostrar como web final">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span class="hidden sm:inline">Ver Limpio</span>
+                </button>
+
+                <button onclick="downloadCleanPortfolioHTML()" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg transition" title="Descargar archivo HTML limpio para tu portafolio">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Descargar HTML Portafolio</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Collapsible Customization Studio Panel -->
+        <div id="studioDrawer" class="hidden border-t border-white/10 bg-slate-900/98 px-4 sm:px-8 py-6 max-h-[80vh] overflow-y-auto">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+                    <div>
+                        <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Estudio Personalizable en Vivo (Modo Cliente & Portafolio)</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Probá nombres, subí un logo, cambiá los colores de Día/Noche o el estilo del menú. Al descargar el HTML, se guarda con tus cambios.
+                        </p>
+                    </div>
+                    <button onclick="toggleStudioDrawer()" class="text-xs text-slate-400 hover:text-white flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-lg">
+                        <span>Cerrar panel</span>
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+                    
+                    <!-- COL 1: IDENTIDAD DE MARCA Y LOGO -->
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-4 space-y-3.5">
+                        <div class="font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="badge-check" class="w-4 h-4"></i>
+                            <span>1. Empresa y Logo</span>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1">Nombre de la Empresa (100% Ficticio/Propio):</label>
+                            <input id="inputBrandName" type="text" value="AuraSolar" oninput="updateBrandIdentity()" class="w-full bg-slate-900 border border-white/20 rounded-lg px-3 py-2 text-white font-bold text-sm focus:outline-none focus:border-emerald-400"/>
+                            <!-- Quick fictional brand name suggestions -->
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <button onclick="setQuickBrand('AuraSolar')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-slate-200">AuraSolar</button>
+                                <button onclick="setQuickBrand('HeliosAr')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-slate-200">HeliosAr</button>
+                                <button onclick="setQuickBrand('Lumina Energía')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-slate-200">Lumina</button>
+                                <button onclick="setQuickBrand('Vértice Solar')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-slate-200">Vértice</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1">Dónde mostrar el Nombre/Logo en Header:</label>
+                            <select id="selectLogoLayout" onchange="updateBrandIdentity()" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2.5 py-2 text-white">
+                                <option value="icon-only">Solo Isotipo Minimalista (Como el video)</option>
+                                <option value="icon-and-name" selected>Isotipo + Nombre de la Empresa al lado</option>
+                                <option value="centered">Logo + Nombre Centrado</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1">Subir Logo Propio (PNG/SVG/JPG):</label>
+                            <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-slate-950 hover:file:bg-emerald-400 cursor-pointer"/>
+                        </div>
+                    </div>
+
+                    <!-- COL 2: COLORES DÍA Y NOCHE -->
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-4 space-y-3.5">
+                        <div class="font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="palette" class="w-4 h-4"></i>
+                            <span>2. Colores Día & Noche</span>
+                        </div>
+
+                        <!-- Day Accent Color -->
+                        <div>
+                            <label class="text-slate-400 block mb-1.5">Color Acento Día & Botones Principales:</label>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <button onclick="setDayColor('#facc15', '#0f172a')" class="w-6 h-6 rounded-full bg-[#facc15] ring-2 ring-white/50" title="Amarillo Solar (Video)"></button>
+                                <button onclick="setDayColor('#10b981', '#052e16')" class="w-6 h-6 rounded-full bg-[#10b981]" title="Verde Esmeralda"></button>
+                                <button onclick="setDayColor('#f97316', '#ffffff')" class="w-6 h-6 rounded-full bg-[#f97316]" title="Naranja Energía"></button>
+                                <button onclick="setDayColor('#38bdf8', '#082f49')" class="w-6 h-6 rounded-full bg-[#38bdf8]" title="Cian Solar"></button>
+                                <button onclick="setDayColor('#a855f7', '#ffffff')" class="w-6 h-6 rounded-full bg-[#a855f7]" title="Violeta"></button>
+                                <input type="color" value="#facc15" oninput="setDayColor(this.value, '#0f172a')" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" title="Elegir cualquier color"/>
+                            </div>
+                        </div>
+
+                        <!-- Night Battery Accent Color -->
+                        <div>
+                            <label class="text-slate-400 block mb-1.5">Color Acento Modo Batería (Noche):</label>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <button onclick="setNightColor('#34d399', '#06281e')" class="w-6 h-6 rounded-full bg-[#34d399] ring-2 ring-white/50" title="Verde Menta (Video)"></button>
+                                <button onclick="setNightColor('#22d3ee', '#083344')" class="w-6 h-6 rounded-full bg-[#22d3ee]" title="Cian Eléctrico"></button>
+                                <button onclick="setNightColor('#a3e635', '#1a2e05')" class="w-6 h-6 rounded-full bg-[#a3e635]" title="Lima"></button>
+                                <button onclick="setNightColor('#c084fc', '#2e1065')" class="w-6 h-6 rounded-full bg-[#c084fc]" title="Lavanda Tech"></button>
+                                <input type="color" value="#34d399" oninput="setNightColor(this.value, '#06281e')" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" title="Elegir color noche"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COL 3: FONDOS EDITORIALES Y CONTRASTE -->
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-4 space-y-3.5">
+                        <div class="font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                            <span>3. Fondos y Textos</span>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1.5">Fondo Principal de Secciones:</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button onclick="setEditorialBg('#fefce8', '#0f172a')" class="px-2.5 py-1.5 rounded-lg bg-[#fefce8] text-slate-900 font-semibold text-[11px] border border-white/20">Crema Cálido (Video)</button>
+                                <button onclick="setEditorialBg('#ffffff', '#0f172a')" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 font-semibold text-[11px] border border-white/20">Blanco Puro</button>
+                                <button onclick="setEditorialBg('#f1f5f9', '#0f172a')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-900 font-semibold text-[11px] border border-white/20">Gris Perla</button>
+                                <button onclick="setEditorialBg('#0b1120', '#f8fafc')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-semibold text-[11px] border border-white/20">Modo Oscuro</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1.5">Color de Bloques Profundos y Footer:</label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button onclick="setPetrolBg('#12292d')" class="px-2.5 py-1.5 rounded-lg bg-[#12292d] text-white font-semibold text-[11px] border border-white/20">Verde Petróleo (Video)</button>
+                                <button onclick="setPetrolBg('#0f172a')" class="px-2.5 py-1.5 rounded-lg bg-[#0f172a] text-white font-semibold text-[11px] border border-white/20">Azul Noche</button>
+                                <button onclick="setPetrolBg('#18181b')" class="px-2.5 py-1.5 rounded-lg bg-[#18181b] text-white font-semibold text-[11px] border border-white/20">Carbón</button>
+                                <button onclick="setPetrolBg('#062c21')" class="px-2.5 py-1.5 rounded-lg bg-[#062c21] text-white font-semibold text-[11px] border border-white/20">Bosque Profundo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COL 4: ESTILO DE MENÚ Y FOTOGRAFÍAS -->
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-4 space-y-3.5">
+                        <div class="font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                            <span>4. Menú e Imágenes</span>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1">Estilo del Menú Superior:</label>
+                            <select id="selectMenuStyle" onchange="updateMenuStyle()" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2.5 py-2 text-white">
+                                <option value="hamburger" selected>Botón Contacto + Hamburguesa ☰ (Como el video)</option>
+                                <option value="inline">Links Horizontales Visibles + Contacto</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1">Pack de Fotografías Reales:</label>
+                            <select id="selectPhotoPack" onchange="changePhotoPack(this.value)" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2.5 py-2 text-white">
+                                <option value="editorial" selected>Pack 1: Familia, Ciudad & Casa Moderna (Video)</option>
+                                <option value="architectural">Pack 2: Arquitectura Minimalista & Countries</option>
+                                <option value="agro">Pack 3: Campo, Agroindustria & Sustentabilidad</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-slate-400 block mb-1">O pegar URL de foto de fondo propia:</label>
+                            <input type="url" placeholder="https://..." oninput="setCustomHeroPhoto(this.value)" class="w-full bg-slate-900 border border-white/15 rounded-lg px-2.5 py-1.5 text-white text-xs"/>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Button to Restore Studio when in Clean Preview Mode -->
+    <button id="restoreStudioBtn" onclick="toggleCleanPreview(false)" class="fixed top-4 left-4 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-slate-950/90 text-white border border-white/20 shadow-2xl text-xs font-bold hover:bg-slate-900 transition backdrop-blur-md">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-400"></i>
+        <span>Mostrar Personalizador</span>
+    </button>
+
+    <!-- =====================================================================
+         CONTENEDOR PRINCIPAL DE LA APLICACIÓN (SOPORTA VISTA CELULAR Y NOTEBOOK)
+         ===================================================================== -->
+    <div id="appViewportWrapper" class="w-full transition-all duration-300">
+
+        <!-- =================================================================
+             HEADER PRINCIPAL (CAMBIA ENTRE MODO OSCURO EN CALCULADORA Y CREMA EN EDITORIAL)
+             ================================================================= -->
+        <header id="mainSiteHeader" class="sticky top-0 z-40 px-4 sm:px-8 h-16 flex items-center justify-between theme-transition bg-[#0d1520] text-white border-b border-white/10">
+            <!-- Left: Brand Isotipo + Optional Company Name -->
+            <a href="javascript:void(0)" onclick="switchPageView('inicio')" id="headerLogoContainer" class="flex items-center gap-2.5 group">
+                <!-- Custom SVG Isotipo (Inspired by Solar rays + horizon arc, 100% original) -->
+                <div id="customLogoWrapper" class="w-9 h-9 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 44 44" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 12C14.5 16.5 29.5 16.5 33 12" stroke="var(--accent-day)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M8 31C11 22 33 22 36 31" stroke="var(--accent-night)" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="22" cy="21" r="3.5" fill="var(--accent-day)"/>
+                    </svg>
+                </div>
+                <span id="headerBrandText" class="brand-name-target font-display font-extrabold text-lg tracking-tight">AuraSolar</span>
+            </a>
+
+            <!-- Center: Optional Desktop Inline Links (Hidden when in video's Hamburger Mode) -->
+            <nav id="desktopInlineNav" class="hidden items-center gap-6 text-sm font-semibold">
+                <button onclick="switchPageView('inicio')" class="hover:opacity-75 transition">Inicio</button>
+                <button onclick="switchPageView('calculadora')" class="hover:opacity-75 transition">Calculadora Día/Noche</button>
+                <button onclick="switchPageView('planes')" class="hover:opacity-75 transition">Planes y Precios</button>
+            </nav>
+
+            <!-- Right: "Contacto" Button + Hamburger Menu Icon "☰" (Exact match to video) -->
+            <div class="flex items-center gap-3">
+                <button id="headerContactBtn" onclick="openLeadModal('Contacto Header')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25 bg-white/10 text-white hover:bg-white/20">
+                    Contacto
+                </button>
+                <button onclick="toggleAccordionMenu()" class="p-2 rounded-xl hover:bg-black/10 transition" aria-label="Abrir menú">
+                    <i id="menuHamburgerIcon" data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             MENÚ ACORDEÓN DESPLEGABLE (IDÉNTICO AL MINUTO 00:19 Y 00:55 DEL VIDEO)
+             ================================================================= -->
+        <div id="accordionMenuOverlay" class="hidden bg-editorial text-editorial border-b border-black/15 px-5 py-6 shadow-2xl relative z-30">
+            <div class="max-w-3xl mx-auto divide-y divide-black/10">
+                
+                <!-- 1. Productos -->
+                <div class="py-3.5">
+                    <button onclick="toggleMenuSection('subProductos')" class="w-full flex items-center justify-between text-left font-display font-semibold text-base py-1">
+                        <span>Productos</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform" id="icon-subProductos"></i>
+                    </button>
+                    <div id="subProductos" class="hidden pl-4 pt-3 pb-1 space-y-2.5 text-sm opacity-85">
+                        <button onclick="openCalcWithMode('day')" class="block hover:underline font-medium">☀️ Paneles Solares Residenciales</button>
+                        <button onclick="openCalcWithMode('night')" class="block hover:underline font-medium">🔋 Baterías de Litio Anti-Cortes</button>
+                        <button onclick="switchPageView('inicio'); toggleAccordionMenu();" class="block hover:underline">🌊 Climatización Solar y Bombas de Calor</button>
+                    </div>
+                </div>
+
+                <!-- 2. Planes y Precios (Expanded in video 00:56) -->
+                <div class="py-3.5">
+                    <button onclick="toggleMenuSection('subPlanes')" class="w-full flex items-center justify-between text-left font-display font-semibold text-base py-1">
+                        <span class="text-amber-600 font-bold">Planes y Precios</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 rotate-180 transition-transform" id="icon-subPlanes"></i>
+                    </button>
+                    <div id="subPlanes" class="pl-4 pt-3 pb-1 space-y-3 text-sm">
+                        <button onclick="switchPageView('planes'); toggleAccordionMenu();" class="block font-semibold text-amber-600 hover:underline">
+                            Plan <span class="brand-name-target">AuraSolar</span> (Alquiler con 10% entrada)
+                        </button>
+                        <button onclick="openCalcWithMode('night')" class="block hover:underline font-medium">
+                            Plan Batería (Autonomía 24hs)
+                        </button>
+                        <button onclick="openCalcWithMode('day')" class="block hover:underline font-medium">
+                            Calculadora Interactiva Día / Noche
+                        </button>
+                        <button onclick="switchPageView('planes'); toggleAccordionMenu();" class="block hover:underline">
+                            Sé Dueño de tu Energía (Compra directa)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Academia Solar -->
+                <div class="py-3.5">
+                    <button onclick="toggleMenuSection('subAcademia')" class="w-full flex items-center justify-between text-left font-display font-semibold text-base py-1">
+                        <span>Academia Solar</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform" id="icon-subAcademia"></i>
+                    </button>
+                    <div id="subAcademia" class="hidden pl-4 pt-3 pb-1 space-y-2.5 text-sm opacity-85">
+                        <button onclick="switchPageView('planes'); toggleAccordionMenu();" class="block hover:underline">Cómo funciona la Ley 27.424</button>
+                        <button onclick="switchPageView('planes'); toggleAccordionMenu();" class="block hover:underline">Preguntas Frecuentes (FAQs)</button>
+                    </div>
+                </div>
+
+                <!-- 4. Nosotros -->
+                <div class="py-3.5">
+                    <button onclick="toggleMenuSection('subNosotros')" class="w-full flex items-center justify-between text-left font-display font-semibold text-base py-1">
+                        <span class="brand-name-target">AuraSolar</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform" id="icon-subNosotros"></i>
+                    </button>
+                    <div id="subNosotros" class="hidden pl-4 pt-3 pb-1 space-y-2.5 text-sm opacity-85">
+                        <button onclick="switchPageView('inicio'); toggleAccordionMenu();" class="block hover:underline">Nuestra Historia (+20 años)</button>
+                        <button onclick="switchPageView('inicio'); toggleAccordionMenu();" class="block hover:underline">Mapa de Instalaciones</button>
+                    </div>
+                </div>
+
+                <!-- 5. Agro/Pyme -->
+                <div class="py-3.5">
+                    <button onclick="toggleMenuSection('subAgro')" class="w-full flex items-center justify-between text-left font-display font-semibold text-base py-1">
+                        <span>Agro / Pyme</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform" id="icon-subAgro"></i>
+                    </button>
+                    <div id="subAgro" class="hidden pl-4 pt-3 pb-1 space-y-2.5 text-sm opacity-85">
+                        <button onclick="openLeadModal('División Agro y PyME')" class="block hover:underline">Soluciones Industriales y Riego Solar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- =================================================================
+             VISTA 1: CALCULADORA DUAL DÍA / NOCHE (00:00 A 00:18 DEL VIDEO)
+             ================================================================= -->
+        <main id="view-calculadora" class="block">
+            
+            <!-- HERO CON FOTO REAL DE FONDO (CAMBIA ENTRE CIUDAD EN APAGÓN NOCTURNO Y CASA SOLEADA DE DÍA) -->
+            <section id="calcHeroSection" class="relative min-h-[680px] flex flex-col justify-between px-4 sm:px-8 pt-6 pb-12 text-white overflow-hidden">
+                
+                <!-- Night Aerial City Photography Background -->
+                <div id="bgPhotoNight" class="absolute inset-0 bg-cover bg-center transition-opacity duration-700 opacity-100"
+                     style="background-image: url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=85');">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#08101a]/80 via-[#0b1520]/70 to-[#090d14]"></div>
+                </div>
+
+                <!-- Day Golden Sunlit Aerial/Home Photography Background -->
+                <div id="bgPhotoDay" class="absolute inset-0 bg-cover bg-center transition-opacity duration-700 opacity-0 pointer-events-none"
+                     style="background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=85');">
+                    <div class="absolute inset-0 bg-gradient-to-b from-amber-950/65 via-amber-900/55 to-[#1f190d]/95"></div>
+                </div>
+
+                <!-- Content Container over Hero Photo -->
+                <div class="relative z-10 max-w-4xl mx-auto w-full space-y-6">
+                    
+                    <!-- TOP PILL SWITCHER: "⚡ Plan AuraSolar" vs "🔋 Plan Batería" (Exact match to 00:00 & 00:06) -->
+                    <div class="flex justify-start">
+                        <div class="inline-flex items-center p-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15">
+                            <button id="pillBtnDay" onclick="setCalculatorMode('day')" class="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-white/80 hover:text-white">
+                                <i data-lucide="zap" class="w-4 h-4"></i>
+                                <span>Plan <span class="brand-name-target">AuraSolar</span></span>
+                            </button>
+                            <button id="pillBtnNight" onclick="setCalculatorMode('night')" class="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-accent-night shadow-lg">
+                                <i data-lucide="battery-charging" class="w-4 h-4"></i>
+                                <span>Plan Batería</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--Small Status Badge Pill -->
+                    <div>
+                        <span id="calcSubBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-black/35 backdrop-blur-md border border-emerald-400/40 text-white">
+                            <span id="calcSubBadgeDot" class="w-2 h-2 rounded-full bg-accent-night"></span>
+                            <span id="calcSubBadgeText">Energía cuando más la necesitás</span>
+                        </span>
+                    </div>
+
+                    <!-- Dynamic Headline & Description -->
+                    <div class="space-y-3 max-w-2xl">
+                        <h1 id="calcMainHeadline" class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.08] tracking-tight">
+                            Cortaron la luz.<br>
+                            <span class="text-accent-night">Vos seguís.</span>
+                        </h1>
+                        <p id="calcMainSubtitle" class="text-white/90 text-sm sm:text-lg leading-relaxed">
+                            La batería es tuya. Los paneles solares los alquilás. Cuando la red falla, vos seguís con energía propia.
+                        </p>
+                        <p id="calcExtraNote" class="text-white/65 text-xs sm:text-sm flex items-center gap-1.5 pt-1">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>¿Preferís comprar el sistema completo? También lo hacemos.</span>
+                        </p>
+                    </div>
+
+                    <!-- 2x2 FROSTED GLASS KPI CARDS OVER PHOTOGRAPHY (00:00 & 00:06) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <!-- Card 1 -->
+                        <div id="glassCard1" class="frosted-glass-dark rounded-2xl p-4 theme-transition">
+                            <div id="kpiVal1" class="font-display text-2xl sm:text-3xl font-extrabold text-accent-night">6-18 hs</div>
+                            <div id="kpiLab1" class="text-xs text-white/80 mt-1">Autonomía ante cortes</div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div id="glassCard2" class="frosted-glass-dark rounded-2xl p-4 theme-transition">
+                            <div id="kpiVal2" class="font-display text-2xl sm:text-3xl font-extrabold text-accent-night">30-50%</div>
+                            <div id="kpiLab2" class="text-xs text-white/80 mt-1">Ahorro en factura</div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div id="glassCard3" class="frosted-glass-dark rounded-2xl p-4 theme-transition">
+                            <div id="kpiVal3" class="font-display text-2xl sm:text-3xl font-extrabold text-accent-night">Tuya</div>
+                            <div id="kpiLab3" class="text-xs text-white/80 mt-1">La batería (no se alquila)</div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div id="glassCard4" class="frosted-glass-dark rounded-2xl p-4 theme-transition">
+                            <div id="kpiVal4" class="font-display text-2xl sm:text-3xl font-extrabold text-accent-night">+20 años</div>
+                            <div id="kpiLab4" class="text-xs text-white/80 mt-1">Experiencia</div>
+                        </div>
+                    </div>
+
+                    <!-- Stacked Action Buttons (Exact match to video 00:01 & 00:07) -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 max-w-md sm:max-w-xl">
+                        <button id="calcPrimaryCta" onclick="openLeadModal('Plan Seleccionado en Calculadora')" class="px-6 py-4 rounded-2xl font-display font-bold text-sm sm:text-base bg-accent-night shadow-xl flex items-center justify-center gap-2 transition transform active:scale-95">
+                            <span id="calcPrimaryCtaText">Quiero el Plan Batería</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+
+                        <button id="calcSecondaryCta" onclick="switchPageView('planes')" class="px-6 py-4 rounded-2xl font-display font-semibold text-sm sm:text-base frosted-glass-dark text-white hover:bg-white/15 flex items-center justify-center gap-2 transition">
+                            <i data-lucide="shopping-cart" class="w-4 h-4" id="calcSecondaryIcon"></i>
+                            <span id="calcSecondaryCtaText">Comprar sistema completo</span>
+                        </button>
+                    </div>
+
+                    <div class="text-[11px] text-white/60 pt-1">
+                        • +1200 instalaciones realizadas · +20 años de experiencia en Argentina
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SIMULADOR INTERACTIVO INFERIOR (CAMBIA ENTRE SIMULADOR DE BATERÍA 12HS Y SIMULADOR DE FACTURA SOLAR)
+                 ============================================================= -->
+            <section class="bg-[#090d14] px-4 sm:px-8 pb-20 pt-4 text-white">
+                <div class="max-w-4xl mx-auto">
+                    
+                    <!-- MODO A: SIMULADOR DE AUTONOMÍA ANTE CORTES Y ELECTRODOMÉSTICOS (00:01 - 00:04 DEL VIDEO) -->
+                    <div id="nightBatterySimulatorCard" class="bg-[#0f141c] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        
+                        <div>
+                            <div class="text-[11px] uppercase tracking-widest text-slate-400 font-bold">AUTONOMÍA ANTE CORTES</div>
+                            <div class="flex items-baseline gap-2.5 mt-1">
+                                <span id="batteryHoursBig" class="font-display text-5xl sm:text-6xl font-extrabold text-accent-night">12</span>
+                                <span class="text-slate-400 text-lg font-medium">horas</span>
+                            </div>
+                            <p id="batterySpecSubtitle" class="text-xs text-slate-400 mt-1">
+                                batería de 10kWh · consumo ~10 kWh/día
+                            </p>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-400 mb-2">
+                                <span>0 hs</span>
+                                <span id="batteryCoveredLabel">12hs / 24hs cubiertos</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+                                <div id="batteryProgressBar" class="h-full bg-accent-night rounded-full transition-all duration-300" style="width: 50%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Battery Capacity Selector Buttons: 5kWh | 10kWh | 15kWh | 20kWh -->
+                        <div>
+                            <div class="text-[11px] uppercase tracking-widest text-slate-400 font-bold mb-2.5">CAPACIDAD DE BATERÍA</div>
+                            <div class="grid grid-cols-4 gap-2.5">
+                                <button onclick="selectBatteryKwh(5)" id="kwhBtn-5" class="py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-900 border border-white/10 text-slate-300 hover:text-white transition">
+                                    5kWh
+                                </button>
+                                <button onclick="selectBatteryKwh(10)" id="kwhBtn-10" class="py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-accent-night shadow-lg transition">
+                                    10kWh
+                                </button>
+                                <button onclick="selectBatteryKwh(15)" id="kwhBtn-15" class="py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-900 border border-white/10 text-slate-300 hover:text-white transition">
+                                    15kWh
+                                </button>
+                                <button onclick="selectBatteryKwh(20)" id="kwhBtn-20" class="py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-900 border border-white/10 text-slate-300 hover:text-white transition">
+                                    20kWh
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Bill Slider -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] uppercase tracking-widest text-slate-400 font-bold">TU FACTURA MENSUAL</span>
+                                <span id="nightBillDisplay" class="font-display font-extrabold text-lg sm:text-xl text-white border-b border-white/20 pb-0.5">$85.000</span>
+                            </div>
+                            <input id="nightBillSlider" type="range" min="60000" max="1000000" step="10000" value="85000" oninput="syncBillSliders(this.value)" class="custom-slider my-2" style="--slider-color: var(--accent-night);"/>
+                            <div class="flex justify-between text-[11px] text-slate-500">
+                                <span>$60.000</span>
+                                <span>$1.000.000</span>
+                            </div>
+                        </div>
+
+                        <!-- APPLIANCES CHECKLIST GRID ("CON ESTA BATERÍA PODÉS USAR:") -->
+                        <div class="pt-2 border-t border-white/10">
+                            <div class="text-[11px] uppercase tracking-widest text-slate-400 font-bold mb-3.5">CON ESTA BATERÍA PODÉS USAR:</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                
+                                <div class="flex items-center justify-between bg-slate-900/70 px-3.5 py-2.5 rounded-xl border border-white/5">
+                                    <span class="flex items-center gap-2 text-slate-200"><span>💡</span> Iluminación LED</span>
+                                    <span class="text-accent-night font-bold">✓</span>
+                                </div>
+
+                                <div class="flex items-center justify-between bg-slate-900/70 px-3.5 py-2.5 rounded-xl border border-white/5">
+                                    <span class="flex items-center gap-2 text-slate-200"><span>🧊</span> Heladera Freezer</span>
+                                    <span class="text-accent-night font-bold">✓</span>
+                                </div>
+
+                                <div class="flex items-center justify-between bg-slate-900/70 px-3.5 py-2.5 rounded-xl border border-white/5">
+                                    <span class="flex items-center gap-2 text-slate-200"><span>📱</span> Celulares / tablets</span>
+                                    <span class="text-accent-night font-bold">✓</span>
+                                </div>
+
+                                <div id="appNotebookRow" class="flex items-center justify-between bg-slate-900/70 px-3.5 py-2.5 rounded-xl border border-white/5">
+                                    <span class="flex items-center gap-2 text-slate-200"><span>💻</span> Notebook / Smart TV</span>
+                                    <span id="appNotebookCheck" class="text-accent-night font-bold">✓</span>
+                                </div>
+
+                                <div class="flex items-center justify-between bg-slate-900/70 px-3.5 py-2.5 rounded-xl border border-white/5">
+                                    <span class="flex items-center gap-2 text-slate-200"><span>🌐</span> Router / Internet</span>
+                                    <span class="text-accent-night font-bold">✓</span>
+                                </div>
+
+                                <div id="appAcRow" class="flex items-center justify-between bg-slate-900/70 px-3.5 py-2.5 rounded-xl border border-white/5 transition-opacity">
+                                    <span class="flex items-center gap-2 text-slate-200"><span>❄️</span> Aire acondicionado</span>
+                                    <span id="appAcCheck" class="text-accent-night font-bold">✓</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Bottom Button -->
+                        <div class="pt-2">
+                            <button onclick="openLeadModal('Consulta por Mi Sistema de Batería')" class="w-full py-4 rounded-2xl border border-white/25 hover:bg-white/10 text-white font-display font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
+                                <span>Consultar por mi sistema</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MODO B: SIMULADOR DE AHORRO DIURNO EN FACTURA (CUANDO SE ELIGE PLAN SOLAR DÍA) -->
+                    <div id="daySolarSimulatorCard" class="hidden bg-[#16130c] border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-widest text-amber-300/80 font-bold">SIMULADOR DE AHORRO MENSUAL</div>
+                                <h3 class="font-display text-2xl font-extrabold text-white mt-0.5">Calculá cuánto baja tu factura de luz</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-accent-day text-xs font-bold">Ahorro desde el mes 1</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-black/40 border border-white/10 rounded-2xl p-5">
+                                <div class="text-xs text-slate-400">Tu ahorro neto estimado</div>
+                                <div id="dayMonthlySavings" class="font-display text-4xl font-extrabold text-accent-day mt-1">$40.000<span class="text-sm font-normal text-slate-400">/mes</span></div>
+                                <div id="dayAnnualSavings" class="text-xs text-emerald-400 font-semibold mt-1.5">+$480.000 ahorrados al año</div>
+                            </div>
+
+                            <div class="bg-black/40 border border-white/10 rounded-2xl p-5">
+                                <div class="text-xs text-slate-400">Entrada inicial (~10% instalación)</div>
+                                <div id="dayInitialEntry" class="font-display text-4xl font-extrabold text-white mt-1">$380.000</div>
+                                <div id="dayPanelsCount" class="text-xs text-amber-300/90 font-semibold mt-1.5">Incluye 8 paneles Tier-1 + Inversor</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs uppercase tracking-wider text-slate-300 font-bold">Deslizá según tu última factura de luz:</span>
+                                <span id="dayBillDisplay" class="font-display font-extrabold text-xl text-accent-day">$85.000</span>
+                            </div>
+                            <input id="dayBillSlider" type="range" min="60000" max="1000000" step="10000" value="85000" oninput="syncBillSliders(this.value)" class="custom-slider my-2" style="--slider-color: var(--accent-day);"/>
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>$60.000</span>
+                                <span>$500.000</span>
+                                <span>$1.000.000</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openLeadModal('Cotización Plan Solar Día')" class="w-full py-4 rounded-2xl bg-accent-day font-display font-bold text-sm sm:text-base shadow-xl transition flex items-center justify-center gap-2">
+                            <span>Recibir propuesta para mi techo</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+
+        <!-- =================================================================
+             VISTA 2: INICIO EDITORIAL (CREMA CÁLIDO + VERDE PETRÓLEO + FOTOS REALES)
+             (IDÉNTICO A LOS MINUTOS 00:21 A 00:41 DEL VIDEO)
+             ================================================================= -->
+        <main id="view-inicio" class="hidden">
+            
+            <!-- 1. HERO EMOCIONAL CON FOTO FAMILIA AL ATARDECER (00:21 - 00:23) -->
+            <section class="relative min-h-[600px] flex items-center justify-center text-center px-5 py-16 text-white overflow-hidden">
+                <div id="editorialHeroBg" class="absolute inset-0 bg-cover bg-center"
+                     style="background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1600&q=85');">
+                    <div class="absolute inset-0 bg-gradient-to-b from-amber-900/50 via-amber-950/45 to-black/70"></div>
+                </div>
+
+                <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-[1.08] tracking-tight">
+                        La energía solar nunca fue tan <span class="underline decoration-4 underline-offset-8" style="text-decoration-color: var(--accent-day);">accesible</span>
+                    </h1>
+                    <p class="text-base sm:text-xl text-white/95 font-medium">
+                        Alquiler o compra de sistemas solares.
+                    </p>
+
+                    <!-- Stacked Hero Buttons (00:22) -->
+                    <div class="max-w-md mx-auto space-y-3 pt-2">
+                        <button onclick="openLeadModal('Hero Inicio Editorial')" class="w-full py-4 px-6 rounded-full bg-accent-day font-display font-bold text-sm sm:text-base shadow-xl flex items-center justify-center gap-2 transition transform hover:scale-[1.01]">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Obtené tu cotización</span>
+                        </button>
+                        <button onclick="switchPageView('calculadora')" class="w-full py-4 px-6 rounded-full bg-black/35 backdrop-blur-md border border-white/35 text-white font-display font-semibold text-sm sm:text-base hover:bg-black/50 flex items-center justify-center gap-2 transition">
+                            <span>Calculá tu ahorro</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- 3 Checkmarks below buttons (00:23) -->
+                    <div class="pt-3 space-y-1.5 text-xs sm:text-sm font-medium text-white/95">
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="text-accent-day font-bold">✓</span>
+                            <span>Entrada desde el 10%</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="text-accent-day font-bold">✓</span>
+                            <span>Ahorrás entre 30% y 50%</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="text-accent-day font-bold">✓</span>
+                            <span>Instalamos en un día</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SECCIÓN EDITORIAL CREMA: "Tener tu propia energía no debería ser un lujo." (00:24) -->
+            <section class="bg-editorial py-16 sm:py-24 px-5 sm:px-8 theme-transition">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight mb-10">
+                        Tener tu propia energía no debería ser un lujo.
+                    </h2>
+
+                    <div class="divide-y divide-current/15 border-t border-b border-current/15">
+                        <div class="py-6">
+                            <h3 class="font-display font-bold text-lg sm:text-xl mb-1.5">La factura no para de subir.</h3>
+                            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+                                Cada aumento de tarifa sale de tu bolsillo, y no tenés forma de evitarlo mientras dependas al 100% de la distribuidora.
+                            </p>
+                        </div>
+
+                        <div class="py-6">
+                            <h3 class="font-display font-bold text-lg sm:text-xl mb-1.5">Los cortes llegan cuando más calor hace.</h3>
+                            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+                                Heladera, internet, el aire: todo se apaga de golpe y solo te queda esperar a que vuelva el servicio.
+                            </p>
+                        </div>
+
+                        <div class="py-6">
+                            <h3 class="font-display font-bold text-lg sm:text-xl mb-1.5">Comprar un sistema al contado no entra en el presupuesto.</h3>
+                            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+                                Por eso la mayoría de las familias pospone tener energía propia. Nosotros cambiamos las reglas con nuestro sistema de suscripción.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. BLOQUE VERDE PETRÓLEO + FOTO TÉCNICO SOLAR (00:25 - 00:26) -->
+            <section class="bg-petrol py-16 sm:py-24 px-5 sm:px-8 theme-transition">
+                <div class="max-w-3xl mx-auto space-y-8">
+                    <!-- Rounded Technician Photo -->
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/10 h-64 sm:h-80">
+                        <img id="techEditorialPhoto" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85" alt="Instalación profesional de paneles solares" class="w-full h-full object-cover"/>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                            Hicimos que la energía solar sea para todos.
+                        </h2>
+                        <p class="text-white/80 text-sm sm:text-lg leading-relaxed">
+                            Sabemos lo que cuesta mantener una casa en Argentina. Por eso creamos el alquiler inteligente de paneles solares: empezás a ahorrar desde el primer mes, sin pagar el sistema entero.
+                        </p>
+                    </div>
+
+                    <!-- 3 Highlight Numbers in Accent Day Color (00:26) -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-accent-day">+1200</div>
+                            <div class="text-xs text-white/75 mt-1">sistemas instalados</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-accent-day">Desde 2006</div>
+                            <div class="text-xs text-white/75 mt-1">instalando energía solar</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-accent-day">+18</div>
+                            <div class="text-xs text-white/75 mt-1">provincias cubiertas</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="switchPageView('planes')" class="inline-flex items-center gap-1.5 text-sm font-bold text-white border-b-2 border-white pb-1 hover:text-accent-day hover:border-accent-day transition">
+                            <span>Conocé cómo funciona el plan</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SECCIÓN EDITORIAL 3 PASOS: "Empezar es así de simple." (00:27 - 00:28) -->
+            <section class="bg-editorial py-16 sm:py-24 px-5 sm:px-8 theme-transition">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight mb-8">
+                        Empezar es así de simple.
+                    </h2>
+
+                    <div class="divide-y divide-current/20 border-t border-b border-current/20">
+                        <div class="py-6">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Paso 1</div>
+                            <h3 class="font-display font-bold text-xl mb-1.5">Hablá con un especialista</h3>
+                            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+                                Mandanos tu última factura por WhatsApp y te decimos qué sistema te conviene y cuánto vas a ahorrar por mes.
+                            </p>
+                        </div>
+
+                        <div class="py-6">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Paso 2</div>
+                            <h3 class="font-display font-bold text-xl mb-1.5">Visita técnica gratuita</h3>
+                            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+                                Un técnico revisa tu techo, las sombras y la orientación, y diseña el sistema exacto a medida de tu consumo.
+                            </p>
+                        </div>
+
+                        <div class="py-6">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">Paso 3</div>
+                            <h3 class="font-display font-bold text-xl mb-1.5">Instalamos en un día</h3>
+                            <p class="text-sm sm:text-base opacity-80 leading-relaxed">
+                                En cinco o seis horas el sistema queda funcionando, sin obras. Desde ese día tu casa genera su propia energía.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. COMPARATIVA DUAL: "Alquilá o comprá. Vos elegís." (00:29 - 00:30) -->
+            <section class="bg-editorial pb-20 px-5 sm:px-8 theme-transition">
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight mb-6">
+                        Alquilá o comprá.<br>Vos elegís.
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Card Oscura: Alquiler Plan Suscripción -->
+                        <div class="bg-petrol text-white rounded-3xl p-7 sm:p-8 shadow-xl flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-accent-day">Alquiler</span>
+                                <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Plan <span class="brand-name-target">AuraSolar</span></h3>
+                                <p class="text-sm text-white/80 leading-relaxed">
+                                    Pagás una cuota mensual menor a lo que ahorrás en la factura. La diferencia queda directamente en tu bolsillo.
+                                </p>
+
+                                <ul class="space-y-3 pt-2 text-sm text-white/90">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-accent-day font-bold">✓</span>
+                                        <span>Entrada de alrededor del 10% del sistema</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-accent-day font-bold">✓</span>
+                                        <span>Mantenimiento incluido y generación garantizada</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-accent-day font-bold">✓</span>
+                                        <span>Opción de compra cuando quieras</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-accent-day font-bold">✓</span>
+                                        <span>Sumale una batería propia para los cortes</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-7 mt-6 border-t border-white/15 flex flex-wrap gap-4 text-sm font-bold">
+                                <button onclick="switchPageView('planes')" class="inline-flex items-center gap-1.5 text-white border-b border-white pb-0.5 hover:text-accent-day">
+                                    <span>Ver Plan Solar</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="openCalcWithMode('night')" class="inline-flex items-center gap-1.5 text-accent-night border-b border-accent-night pb-0.5">
+                                    <span>Plan Batería</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card Clara: Compra Sistema Propio -->
+                        <div class="bg-white/85 text-slate-900 rounded-3xl p-7 sm:p-8 border border-black/15 shadow-lg flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Compra</span>
+                                <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Sistema propio</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Comprás tu sistema llave en mano: diseño de ingeniería, equipos Tier-1, instalación y el trámite de generación distribuida.
+                                </p>
+
+                                <ul class="space-y-3 pt-2 text-sm text-slate-800">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-emerald-600 font-bold">✓</span>
+                                        <span>Sistemas llave en mano desde USD 4.000</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-emerald-600 font-bold">✓</span>
+                                        <span>Conectado a la red, híbrido con baterías u off-grid</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-emerald-600 font-bold">✓</span>
+                                        <span>Planes de pago y créditos verdes disponibles</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="text-emerald-600 font-bold">✓</span>
+                                        <span>Para casas, comercios, pymes y campos</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-7 mt-6 border-t border-black/10">
+                                <button onclick="openLeadModal('Compra Sistema Propio Llave en Mano')" class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 border-b-2 border-slate-900 pb-0.5 hover:opacity-75">
+                                    <span>Comprar un sistema</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. BANNER FOTOGRÁFICO FINAL (00:31 - 00:33) -->
+            <section class="relative py-20 px-5 text-center text-white overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center"
+                     style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85');">
+                    <div class="absolute inset-0 bg-black/55"></div>
+                </div>
+                <div class="relative z-10 max-w-xl mx-auto space-y-5">
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight">
+                        Tu casa genera su energía. Vos pagás menos todos los meses.
+                    </h2>
+                    <p class="text-sm sm:text-base text-white/90 leading-relaxed">
+                        Cada mes sin paneles es una factura entera que le pagás a la distribuidora. Contanos tu consumo y en minutos sabés cuánto podés ahorrar.
+                    </p>
+                    <div class="max-w-md mx-auto space-y-3 pt-2">
+                        <button onclick="openLeadModal('CTA Final Inicio')" class="w-full py-4 px-6 rounded-full bg-accent-day font-display font-bold text-sm sm:text-base shadow-xl flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Obtené tu cotización</span>
+                        </button>
+                        <button onclick="switchPageView('calculadora')" class="w-full py-4 px-6 rounded-full bg-black/40 backdrop-blur-md border border-white/35 text-white font-display font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
+                            <span>Calculá tu ahorro</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+
+        <!-- =================================================================
+             VISTA 3: PÁGINA INTERNA DE PLANES Y TABLA "$100.000 VS $60.000"
+             (IDÉNTICO A LOS MINUTOS 00:58 A 01:22 DEL VIDEO)
+             ================================================================= -->
+        <main id="view-planes" class="hidden">
+            
+            <!-- 1. HERO PLANES CON FOTO DE TECHO SOLAR EN CASA MODERNA (00:59) -->
+            <section class="relative min-h-[540px] flex items-center justify-center text-center px-5 py-16 text-white overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center"
+                     style="background-image: url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1600&q=85');">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/55 to-black/75"></div>
+                </div>
+
+                <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold leading-tight">
+                        Paneles solares en tu casa, sin comprarlos.
+                    </h1>
+                    <p class="text-sm sm:text-lg text-white/90 leading-relaxed">
+                        Con el Plan <span class="brand-name-target font-bold">AuraSolar</span> alquilás el sistema con instalación incluida. Pagás una cuota menor a lo que ahorrás en la factura, desde el primer mes.
+                    </p>
+                    <div class="max-w-md mx-auto space-y-3 pt-2">
+                        <button onclick="openLeadModal('Hero Página Planes')" class="w-full py-4 px-6 rounded-full bg-accent-day font-display font-bold text-sm sm:text-base shadow-xl flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Obtené tu cotización</span>
+                        </button>
+                        <button onclick="switchPageView('calculadora')" class="w-full py-4 px-6 rounded-full bg-black/40 backdrop-blur-md border border-white/35 text-white font-display font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
+                            <span>Calculá tu ahorro</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. LOS NÚMEROS DE UNA FACTURA DE $100.000 (01:01 A 01:11 DEL VIDEO) -->
+            <section class="bg-editorial py-16 sm:py-24 px-5 sm:px-8 theme-transition">
+                <div class="max-w-3xl mx-auto space-y-6">
+                    
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider opacity-70">Ejemplo Real Comparativo</span>
+                        <!-- Interactive Example Switcher so the user can also test $100k, $150k, $250k -->
+                        <div class="flex items-center gap-1.5 text-xs">
+                            <span class="opacity-70">Probar ejemplo con:</span>
+                            <button onclick="setTableExample(100000)" id="exBtn100" class="px-2.5 py-1 rounded-lg font-bold bg-accent-day">$100.000</button>
+                            <button onclick="setTableExample(150000)" id="exBtn150" class="px-2.5 py-1 rounded-lg font-semibold bg-black/10 hover:bg-black/15">$150.000</button>
+                            <button onclick="setTableExample(250000)" id="exBtn250" class="px-2.5 py-1 rounded-lg font-semibold bg-black/10 hover:bg-black/15">$250.000</button>
+                        </div>
+                    </div>
+
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight">
+                        Los números de una factura de <span id="tableHeadlineAmount">$100.000</span>.
+                    </h2>
+                    <p class="text-sm sm:text-base opacity-80">
+                        Así cambia lo que pagás por mes con el Plan <span class="brand-name-target font-semibold">AuraSolar</span>, en un caso promedio.
+                    </p>
+
+                    <div>
+                        <button onclick="openLeadModal('Descargar PDF con todos los detalles')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold border-b-2 border-current pb-0.5 hover:opacity-75">
+                            <span>Descargá el PDF con todos los detalles</span>
+                            <i data-lucide="file-down" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- THE EXACT EDITORIAL TABLE FROM 01:04 OF THE VIDEO -->
+                    <div class="pt-4">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-current/20 text-xs sm:text-sm opacity-75">
+                                    <th class="py-3 font-medium"></th>
+                                    <th class="py-3 font-semibold text-right">Hoy</th>
+                                    <th class="py-3 font-semibold text-right">Con <span class="brand-name-target">AuraSolar</span></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-current/15 text-sm sm:text-base">
+                                <tr>
+                                    <td class="py-5 font-medium pr-4">Factura de la distribuidora</td>
+                                    <td id="tblOldBill" class="py-5 text-right opacity-75">$100.000</td>
+                                    <td id="tblNewBill" class="py-5 text-right font-semibold">$20.000</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-5 font-medium pr-4">Cuota solar mensual</td>
+                                    <td class="py-5 text-right opacity-50">—</td>
+                                    <td id="tblSolarFee" class="py-5 text-right font-semibold">$40.000</td>
+                                </tr>
+                                <tr class="border-t-2 border-current">
+                                    <td class="py-5 font-display font-extrabold text-base sm:text-lg">Total por mes</td>
+                                    <td id="tblOldTotal" class="py-5 text-right font-display font-bold text-base sm:text-lg">$100.000</td>
+                                    <td class="py-5 text-right">
+                                        <span id="tblNewTotalHighlight" class="inline-block px-3 py-1 rounded-lg bg-accent-day font-display font-extrabold text-base sm:text-lg shadow-sm">
+                                            $60.000
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="text-xs opacity-65 mt-3">
+                            Estimación sobre sistemas residenciales instalados. El número exacto depende de tu consumo, la orientación del techo y la zona.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 3. BLOQUE VERDE PETRÓLEO: "Todo lo que incluye la cuota." (01:12 - 01:13 DEL VIDEO) -->
+            <section class="bg-petrol py-16 sm:py-24 px-5 sm:px-8 text-white theme-transition">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight mb-3">
+                        Todo lo que incluye la cuota.
+                    </h2>
+                    <p class="text-white/80 text-sm sm:text-base mb-10">
+                        El sistema sigue siendo nuestro mientras lo alquilás. Por eso, si algo falla, el problema es nuestro y no tuyo.
+                    </p>
+
+                    <div class="divide-y divide-white/15 border-t border-b border-white/15">
+                        <div class="py-5">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">Paneles JA Solar, Longi o Trina Tier-1</h3>
+                            <p class="text-xs sm:text-sm text-white/75 mt-1">Equipos de primer nivel mundial. Si algo se rompe, lo reparamos o reemplazamos nosotros.</p>
+                        </div>
+                        <div class="py-5">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">Instalación sin obra</h3>
+                            <p class="text-xs sm:text-sm text-white/75 mt-1">Estructura adaptable para cualquier tipo de techo (chapa, teja o losa). En 5 o 6 horas queda funcionando.</p>
+                        </div>
+                        <div class="py-5">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">Generación garantizada</h3>
+                            <p class="text-xs sm:text-sm text-white/75 mt-1">El sistema genera al menos el 90% de la energía para la que fue diseñado. Si no, te devolvemos la diferencia.</p>
+                        </div>
+                        <div class="py-5">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">Mantenimiento bonificado</h3>
+                            <p class="text-xs sm:text-sm text-white/75 mt-1">Limpieza técnica, revisiones periódicas y reparaciones sin costo durante todo el contrato.</p>
+                        </div>
+                        <div class="py-5">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">Monitoreo todos los días</h3>
+                            <p class="text-xs sm:text-sm text-white/75 mt-1">Ves la producción en vivo desde la App y nosotros recibimos una alerta automática ante cualquier desvío.</p>
+                        </div>
+                        <div class="py-5">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white">Seguro contra granizo, daños y robo</h3>
+                            <p class="text-xs sm:text-sm text-white/75 mt-1">El sistema está cubierto al 100%, así que respondemos nosotros ante cualquier eventualidad climática.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SECCIÓN PREGUNTAS FRECUENTES (FAQs DESPLEGABLES - 01:18 DEL VIDEO) -->
+            <section class="bg-editorial py-16 sm:py-24 px-5 sm:px-8 theme-transition">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mb-8">Preguntas frecuentes</h2>
+
+                    <div class="divide-y divide-current/15 border-t border-b border-current/15">
+                        <div class="py-4">
+                            <button onclick="toggleFaq('faq1')" class="w-full flex items-center justify-between text-left font-display font-bold text-base py-2">
+                                <span>¿Qué pasa si me mudo de casa?</span>
+                                <span id="icon-faq1" class="text-xl font-normal">+</span>
+                            </button>
+                            <p id="faq1" class="hidden text-sm opacity-80 pb-3 leading-relaxed">
+                                Podés transferir el contrato al nuevo propietario o inquilino (sumándole valor a tu propiedad) o pedinos que trasladamos el sistema a tu nuevo domicilio.
+                            </p>
+                        </div>
+
+                        <div class="py-4">
+                            <button onclick="toggleFaq('faq2')" class="w-full flex items-center justify-between text-left font-display font-bold text-base py-2">
+                                <span>¿El sistema funciona en días nublados o de lluvia?</span>
+                                <span id="icon-faq2" class="text-xl font-normal">+</span>
+                            </button>
+                            <p id="faq2" class="hidden text-sm opacity-80 pb-3 leading-relaxed">
+                                Sí. Los paneles monocristalinos captan radiación difusa incluso en días nublados. Además, nuestros cálculos de ahorro anual ya contemplan el promedio climático real de tu zona.
+                            </p>
+                        </div>
+
+                        <div class="py-4">
+                            <button onclick="toggleFaq('faq3')" class="w-full flex items-center justify-between text-left font-display font-bold text-base py-2">
+                                <span>¿Puedo comprar los paneles más adelante?</span>
+                                <span id="icon-faq3" class="text-xl font-normal">+</span>
+                            </button>
+                            <p id="faq3" class="hidden text-sm opacity-80 pb-3 leading-relaxed">
+                                Totalmente. Tenés opción de compra preferencial en cualquier momento del contrato descontando parte de lo abonado, o al finalizar el período.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+        <!-- =================================================================
+             FOOTER COMPLETO EN VERDE PETRÓLEO (00:34 A 00:38 DEL VIDEO)
+             ================================================================= -->
+        <footer class="bg-petrol text-white pt-14 pb-12 px-5 sm:px-8 border-t border-white/10 theme-transition">
+            <div class="max-w-xl mx-auto text-center space-y-10">
+                
+                <!-- 1. Newsletter Box (00:33) -->
+                <div class="space-y-3 text-left sm:text-center">
+                    <h3 class="font-display font-bold text-lg text-white">Suscribite a nuestro boletín</h3>
+                    <p class="text-xs text-white/70">Recibí las últimas noticias, tarifas y actualizaciones solares</p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5 pt-1">
+                        <input id="footerEmailInput" type="email" required placeholder="Ingresá tu correo electrónico" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-white/50 focus:outline-none focus:border-white"/>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-accent-day font-display font-bold text-sm shadow-lg transition">
+                            Suscribir
+                        </button>
+                    </form>
+                    <p id="footerNewsletterMsg" class="text-xs text-emerald-300 font-semibold hidden">¡Listo! Ya estás suscripto a nuestras novedades.</p>
+                    <p class="text-[11px] text-white/50">Al suscribirte, aceptás nuestra <span class="underline cursor-pointer">Política de Privacidad</span></p>
+                </div>
+
+                <!-- 2. Big Centered Brand Logo & Slogan (00:35) -->
+                <div class="pt-4 space-y-3 flex flex-col items-center">
+                    <div id="footerLogoTarget" class="w-12 h-12 flex items-center justify-center">
+                        <svg viewBox="0 0 44 44" class="w-12 h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 12C14.5 16.5 29.5 16.5 33 12" stroke="var(--accent-day)" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M8 31C11 22 33 22 36 31" stroke="var(--accent-night)" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="22" cy="21" r="3.5" fill="var(--accent-day)"/>
+                        </svg>
+                    </div>
+                    <div class="brand-name-target font-display font-black text-3xl tracking-wider uppercase">AURASOLAR</div>
+                    <div class="text-[10px] uppercase tracking-[0.25em] text-accent-day font-semibold">Independencia Energética</div>
+                    <p class="text-xs text-white/75 max-w-xs mx-auto pt-1">
+                        Transformando la energía solar en ahorro real para los hogares y empresas argentinas.
+                    </p>
+
+                    <!-- Social Icons Row -->
+                    <div class="flex items-center justify-center gap-5 pt-2 text-white/80">
+                        <a href="javascript:void(0)" class="hover:text-white"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="javascript:void(0)" class="hover:text-white"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="javascript:void(0)" class="hover:text-white"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                        <a href="javascript:void(0)" class="hover:text-white"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+
+                    <div class="pt-1">
+                        <button onclick="switchPageView('inicio')" class="inline-flex items-center gap-1.5 text-xs text-white/85 hover:text-white">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-accent-day"></i>
+                            <span>Mapa de Instalaciones</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Centered Vertical Link Sections (00:36 - 00:37) -->
+                <div class="space-y-8 text-xs sm:text-sm">
+                    <div class="space-y-2.5">
+                        <h4 class="font-display font-bold text-white text-sm">Productos</h4>
+                        <ul class="space-y-2 text-white/75">
+                            <li><button onclick="openCalcWithMode('day')" class="hover:text-white">Paneles Solares</button></li>
+                            <li><button onclick="openCalcWithMode('night')" class="hover:text-white">Baterías de Litio</button></li>
+                            <li><button onclick="switchPageView('inicio')" class="hover:text-white">Climatización Solar de Piletas</button></li>
+                            <li><button onclick="switchPageView('inicio')" class="hover:text-white">Bombas de Calor</button></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <h4 class="font-display font-bold text-white text-sm">Planes y Precios</h4>
+                        <ul class="space-y-2 text-white/75">
+                            <li><button onclick="switchPageView('planes')" class="hover:text-white">Plan <span class="brand-name-target">AuraSolar</span></button></li>
+                            <li><button onclick="openCalcWithMode('night')" class="hover:text-white">Plan Batería</button></li>
+                            <li><button onclick="switchPageView('planes')" class="hover:text-white">Plan Off-Grid</button></li>
+                            <li><button onclick="openLeadModal('Plan Comercial')" class="hover:text-white">Plan Comercial</button></li>
+                            <li><button onclick="switchPageView('planes')" class="hover:text-white">Sé Dueño de tu Energía</button></li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <h4 class="font-display font-bold text-white text-sm">Contacto Directo</h4>
+                        <div class="space-y-1.5 text-white/80">
+                            <div>📞 +54 9 11 4500-8800</div>
+                            <div>✉️ info@energiasolar-demo.com.ar</div>
+                            <div>📍 Av. del Libertador 5900, CABA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Three Colored Action Buttons at Bottom of Footer (Exact match to 00:38) -->
+                <div class="space-y-3 pt-2 max-w-xs mx-auto">
+                    <button onclick="openLeadModal('División AGRO')" class="w-full py-3.5 px-5 rounded-xl bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-display font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+                        <i data-lucide="tractor" class="w-4 h-4"></i>
+                        <span><span class="brand-name-target">AuraSolar</span> AGRO</span>
+                    </button>
+
+                    <button onclick="openLeadModal('Acceso Portal Clientes')" class="w-full py-3.5 px-5 rounded-xl bg-accent-day font-display font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>Portal <span class="brand-name-target">AuraSolar</span></span>
+                    </button>
+
+                    <button onclick="openLeadModal('División PYME')" class="w-full py-3.5 px-5 rounded-xl bg-[#f59e0b] hover:bg-[#d97706] text-slate-950 font-display font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                        <span><span class="brand-name-target">AuraSolar</span> PYME</span>
+                    </button>
+                </div>
+
+                <div class="pt-6 border-t border-white/10 text-[11px] text-white/50">
+                    © 2026 <span class="brand-name-target">AuraSolar</span>. Todos los derechos reservados.
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating WhatsApp Button (Fixed Bottom Right as seen in entire video) -->
+        <button onclick="openLeadModal('Botón Flotante WhatsApp')" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl flex items-center justify-center transition transform hover:scale-105" aria-label="Consultar por WhatsApp">
+            <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+        </button>
+
+    </div>
+
+    <!-- =====================================================================
+         MODAL DE COTIZACIÓN / CONTACTO
+         ===================================================================== -->
+    <div id="leadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-[#12292d] border border-white/15 text-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeLeadModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div id="leadFormBox">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-accent-day text-xs font-bold mb-2">
+                    Atención Inmediata
+                </span>
+                <h3 class="font-display text-2xl font-extrabold">Solicitá tu estudio solar</h3>
+                <p id="leadModalContext" class="text-xs text-white/75 mt-1 mb-5">
+                    Dejanos tus datos y un especialista de <span class="brand-name-target font-bold">AuraSolar</span> te envía el cálculo exacto por WhatsApp.
+                </p>
+
+                <form onsubmit="submitLeadForm(event)" class="space-y-3.5 text-sm">
+                    <div>
+                        <label class="text-xs text-white/80 block mb-1">Nombre completo</label>
+                        <input type="text" required placeholder="Ej: Martín Gómez" class="w-full bg-black/30 border border-white/20 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white"/>
+                    </div>
+                    <div>
+                        <label class="text-xs text-white/80 block mb-1">WhatsApp</label>
+                        <input type="tel" required placeholder="Ej: 11 5555-4444" class="w-full bg-black/30 border border-white/20 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white"/>
+                    </div>
+                    <div>
+                        <label class="text-xs text-white/80 block mb-1">Localidad / Provincia</label>
+                        <input type="text" required placeholder="Ej: Pilar, Córdoba, Rosario..." class="w-full bg-black/30 border border-white/20 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-white"/>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-accent-day font-display font-bold text-sm shadow-lg mt-2">
+                        Enviar y recibir asesoramiento →
+                    </button>
+                </form>
+            </div>
+
+            <div id="leadSuccessBox" class="hidden text-center py-6 space-y-3">
+                <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-300 mx-auto flex items-center justify-center">
+                    <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-display text-xl font-bold">¡Solicitud recibida!</h4>
+                <p class="text-xs text-white/80">En minutos un asesor técnico se comunicará con vos por WhatsApp.</p>
+                <button onclick="closeLeadModal()" class="px-5 py-2 rounded-xl bg-white/15 text-xs font-bold">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT ENGINE: VISTAS, SIMULADORES, PERSONALIZADOR Y EXPORTADOR HTML
+         ===================================================================== -->
+    <script id="appScript">
+        lucide.createIcons();
+
+        // Global State
+        let activeView = 'calculadora'; // 'calculadora', 'inicio', 'planes'
+        let calcMode = 'night';         // Starts in 'night' (Plan Batería) just like 00:00 of the video!
+        let selectedKwh = 10;           // 5, 10, 15, 20
+        let currentBill = 85000;
+        let uploadedLogoDataUrl = null;
+
+        function formatPesos(n) {
+            return '$' + Math.round(n).toLocaleString('es-AR');
+        }
+
+        // -----------------------------------------------------------------
+        // 1. NAVIGATION BETWEEN THE 3 MAIN VIEWS (CALCULADORA / INICIO / PLANES)
+        // -----------------------------------------------------------------
+        function switchPageView(viewName) {
+            activeView = viewName;
+            document.getElementById('view-calculadora').classList.add('hidden');
+            document.getElementById('view-inicio').classList.add('hidden');
+            document.getElementById('view-planes').classList.add('hidden');
+
+            document.getElementById('view-' + viewName).classList.remove('hidden');
+
+            // Update Studio Top Tabs if present
+            const tCalc = document.getElementById('tabCalcBtn');
+            const tHome = document.getElementById('tabHomeBtn');
+            const tPlans = document.getElementById('tabPlansBtn');
+            if (tCalc && tHome && tPlans) {
+                tCalc.className = viewName === 'calculadora' ? "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition" : "px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition";
+                tHome.className = viewName === 'inicio' ? "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition" : "px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition";
+                tPlans.className = viewName === 'planes' ? "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition" : "px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition";
+            }
+
+            syncHeaderAppearance();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Sync Header colors depending on whether we are on Dark Calculator or Editorial Cream pages (just like video 00:00 vs 00:19)
+        function syncHeaderAppearance() {
+            const header = document.getElementById('mainSiteHeader');
+            const contactBtn = document.getElementById('headerContactBtn');
+
+            if (activeView === 'calculadora') {
+                header.className = "sticky top-0 z-40 px-4 sm:px-8 h-16 flex items-center justify-between theme-transition bg-[#0d1520] text-white border-b border-white/10";
+                contactBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition border border-white/25 bg-white/10 text-white hover:bg-white/20";
+            } else {
+                header.className = "sticky top-0 z-40 px-4 sm:px-8 h-16 flex items-center justify-between theme-transition bg-editorial text-editorial border-b border-black/10";
+                contactBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-accent-day shadow-sm";
+            }
+        }
+
+        // Hamburger Accordion Menu
+        function toggleAccordionMenu() {
+            const menu = document.getElementById('accordionMenuOverlay');
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        function toggleMenuSection(id) {
+            const sub = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            if (sub.classList.contains('hidden')) {
+                sub.classList.remove('hidden');
+                if (icon) icon.classList.add('rotate-180');
+            } else {
+                sub.classList.add('hidden');
+                if (icon) icon.classList.remove('rotate-180');
+            }
+        }
+
+        function openCalcWithMode(mode) {
+            switchPageView('calculadora');
+            setCalculatorMode(mode);
+            document.getElementById('accordionMenuOverlay').classList.add('hidden');
+        }
+
+        // -----------------------------------------------------------------
+        // 2. DUAL CALCULATOR MODE: "PLAN BATERÍA (NOCHE)" VS "PLAN SOLAR (DÍA)"
+        // -----------------------------------------------------------------
+        function setCalculatorMode(mode) {
+            calcMode = mode;
+            const bgNight = document.getElementById('bgPhotoNight');
+            const bgDay = document.getElementById('bgPhotoDay');
+            const pillDay = document.getElementById('pillBtnDay');
+            const pillNight = document.getElementById('pillBtnNight');
+
+            const badge = document.getElementById('calcSubBadge');
+            const badgeDot = document.getElementById('calcSubBadgeDot');
+            const badgeText = document.getElementById('calcSubBadgeText');
+
+            const headline = document.getElementById('calcMainHeadline');
+            const subtitle = document.getElementById('calcMainSubtitle');
+            const extraNote = document.getElementById('calcExtraNote');
+
+            const cards = [
+                document.getElementById('glassCard1'),
+                document.getElementById('glassCard2'),
+                document.getElementById('glassCard3'),
+                document.getElementById('glassCard4')
+            ];
+            const vals = [
+                document.getElementById('kpiVal1'),
+                document.getElementById('kpiVal2'),
+                document.getElementById('kpiVal3'),
+                document.getElementById('kpiVal4')
+            ];
+            const labs = [
+                document.getElementById('kpiLab1'),
+                document.getElementById('kpiLab2'),
+                document.getElementById('kpiLab3'),
+                document.getElementById('kpiLab4')
+            ];
+
+            const primaryCta = document.getElementById('calcPrimaryCta');
+            const primaryCtaText = document.getElementById('calcPrimaryCtaText');
+            const secondaryCtaText = document.getElementById('calcSecondaryCtaText');
+
+            const nightSim = document.getElementById('nightBatterySimulatorCard');
+            const daySim = document.getElementById('daySolarSimulatorCard');
+
+            const brandName = document.getElementById('inputBrandName') ? document.getElementById('inputBrandName').value : 'AuraSolar';
+
+            if (mode === 'night') {
+                // Night Background Photo
+                bgNight.classList.remove('opacity-0');
+                bgNight.classList.add('opacity-100');
+                bgDay.classList.remove('opacity-100');
+                bgDay.classList.add('opacity-0');
+
+                // Top Pill Switcher
+                pillNight.className = "flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-accent-night shadow-lg";
+                pillDay.className = "flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-white/80 hover:text-white";
+
+                // Badge
+                badge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-black/35 backdrop-blur-md border border-emerald-400/40 text-white";
+                badgeDot.className = "w-2 h-2 rounded-full bg-accent-night";
+                badgeText.textContent = "Energía cuando más la necesitás";
+
+                // Headline & Copy (Exact match to 00:00)
+                headline.innerHTML = `Cortaron la luz.<br><span class="text-accent-night">Vos seguís.</span>`;
+                subtitle.textContent = "La batería es tuya. Los paneles solares los alquilás. Cuando la red falla, vos seguís con energía propia.";
+                extraNote.classList.remove('hidden');
+
+                // 2x2 Frosted Glass Cards (Night values)
+                cards.forEach(c => c.className = "frosted-glass-dark rounded-2xl p-4 theme-transition");
+                vals.forEach(v => v.className = "font-display text-2xl sm:text-3xl font-extrabold text-accent-night");
+
+                vals[0].textContent = "6-18 hs"; labs[0].textContent = "Autonomía ante cortes";
+                vals[1].textContent = "30-50%";  labs[1].textContent = "Ahorro en factura";
+                vals[2].textContent = "Tuya";    labs[2].textContent = "La batería (no se alquila)";
+                vals[3].textContent = "+20 años";labs[3].textContent = "Experiencia";
+
+                // CTAs
+                primaryCta.className = "px-6 py-4 rounded-2xl font-display font-bold text-sm sm:text-base bg-accent-night shadow-xl flex items-center justify-center gap-2 transition transform active:scale-95";
+                primaryCtaText.textContent = "Quiero el Plan Batería";
+                secondaryCtaText.textContent = "Comprar sistema completo";
+
+                // Show Night Battery Autonomy Simulator
+                nightSim.classList.remove('hidden');
+                daySim.classList.add('hidden');
+            } else {
+                // Day Golden Photo
+                bgDay.classList.remove('opacity-0');
+                bgDay.classList.add('opacity-100');
+                bgNight.classList.remove('opacity-100');
+                bgNight.classList.add('opacity-0');
+
+                // Top Pill Switcher
+                pillDay.className = "flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all bg-accent-day shadow-lg";
+                pillNight.className = "flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all text-white/80 hover:text-white";
+
+                // Badge
+                badge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 backdrop-blur-md border border-amber-400/50 text-white";
+                badgeDot.className = "w-2 h-2 rounded-full bg-accent-day";
+                badgeText.textContent = "Paneles solares para casas en Argentina";
+
+                // Headline & Copy (Exact match to 00:06)
+                headline.innerHTML = `Ahorrá hasta 50%<br><span class="text-accent-day">en tu factura de luz</span>`;
+                subtitle.textContent = `Paneles solares para tu casa con el Plan ${brandName}: los alquilás con instalación incluida y tu factura baja desde el primer mes. Sin comprar nada, sin obras, sin riesgo.`;
+                extraNote.classList.add('hidden');
+
+                // 2x2 Frosted Glass Cards (Day warm values)
+                cards.forEach(c => c.className = "frosted-glass-warm rounded-2xl p-4 theme-transition");
+                vals.forEach(v => v.className = "font-display text-2xl sm:text-3xl font-extrabold text-accent-day");
+
+                vals[0].textContent = "30-50%"; labs[0].textContent = "Ahorro neto";
+                vals[1].textContent = "+1200";  labs[1].textContent = "Instalaciones";
+                vals[2].textContent = "~10%";   labs[2].textContent = "Inversión inicial";
+                vals[3].textContent = "+20 años";labs[3].textContent = "Experiencia";
+
+                // CTAs
+                primaryCta.className = "px-6 py-4 rounded-2xl font-display font-bold text-sm sm:text-base bg-accent-day shadow-xl flex items-center justify-center gap-2 transition transform active:scale-95";
+                primaryCtaText.textContent = "Obtener cotización";
+                secondaryCtaText.textContent = "¿Qué sistema es para mí?";
+
+                // Show Day Solar Simulator
+                daySim.classList.remove('hidden');
+                nightSim.classList.add('hidden');
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 3. BATTERY AUTONOMY SIMULATOR (5kWh, 10kWh, 15kWh, 20kWh + APPLIANCES)
+        // -----------------------------------------------------------------
+        function selectBatteryKwh(kwh) {
+            selectedKwh = kwh;
+            [5, 10, 15, 20].forEach(val => {
+                const btn = document.getElementById('kwhBtn-' + val);
+                if (val === kwh) {
+                    btn.className = "py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-accent-night shadow-lg transition";
+                } else {
+                    btn.className = "py-3 rounded-xl font-display font-bold text-xs sm:text-sm bg-slate-900 border border-white/10 text-slate-300 hover:text-white transition";
+                }
+            });
+
+            // Calculate autonomy hours based on kWh
+            const hoursMap = { 5: 8, 10: 12, 15: 18, 20: 24 };
+            const hours = hoursMap[kwh] || 12;
+            const pct = Math.min(100, Math.round((hours / 24) * 100));
+
+            document.getElementById('batteryHoursBig').textContent = hours;
+            document.getElementById('batterySpecSubtitle').textContent = `batería de ${kwh}kWh · consumo ~10 kWh/día`;
+            document.getElementById('batteryCoveredLabel').textContent = `${hours}hs / 24hs cubiertos`;
+            document.getElementById('batteryProgressBar').style.width = pct + '%';
+
+            // Enable/Disable Heavy Appliances (Air Conditioning on 10kWh+)
+            const acRow = document.getElementById('appAcRow');
+            const acCheck = document.getElementById('appAcCheck');
+            if (kwh === 5) {
+                acRow.classList.add('opacity-40');
+                acCheck.textContent = 'Opcional (10kWh+)';
+            } else {
+                acRow.classList.remove('opacity-40');
+                acCheck.textContent = '✓';
+            }
+        }
+
+        function syncBillSliders(val) {
+            currentBill = parseFloat(val);
+            document.getElementById('nightBillSlider').value = currentBill;
+            document.getElementById('dayBillSlider').value = currentBill;
+
+            document.getElementById('nightBillDisplay').textContent = formatPesos(currentBill);
+            document.getElementById('dayBillDisplay').textContent = formatPesos(currentBill);
+
+            // Update Day Savings Math
+            const monthlySavings = currentBill * 0.45;
+            const annualSavings = monthlySavings * 12;
+            const panels = Math.max(6, Math.min(24, Math.round(currentBill / 11000)));
+            const entry10 = panels * 48000;
+
+            document.getElementById('dayMonthlySavings').innerHTML = `${formatPesos(monthlySavings)}<span class="text-sm font-normal text-slate-400">/mes</span>`;
+            document.getElementById('dayAnnualSavings').textContent = `+${formatPesos(annualSavings)} ahorrados al año`;
+            document.getElementById('dayInitialEntry').textContent = formatPesos(entry10);
+            document.getElementById('dayPanelsCount').textContent = `Incluye ${panels} paneles Tier-1 + Inversor`;
+        }
+
+        // -----------------------------------------------------------------
+        // 4. PLANS PAGE INTERACTIVE TABLE ($100.000 vs $60.000) & FAQS
+        // -----------------------------------------------------------------
+        function setTableExample(amount) {
+            const newDistributorBill = amount * 0.20;
+            const solarMonthlyFee = amount * 0.40;
+            const newTotal = newDistributorBill + solarMonthlyFee;
+
+            document.getElementById('tableHeadlineAmount').textContent = formatPesos(amount);
+            document.getElementById('tblOldBill').textContent = formatPesos(amount);
+            document.getElementById('tblNewBill').textContent = formatPesos(newDistributorBill);
+            document.getElementById('tblSolarFee').textContent = formatPesos(solarMonthlyFee);
+            document.getElementById('tblOldTotal').textContent = formatPesos(amount);
+            document.getElementById('tblNewTotalHighlight').textContent = formatPesos(newTotal);
+
+            [100000, 150000, 250000].forEach(val => {
+                const btn = document.getElementById('exBtn' + (val / 1000));
+                if (btn) {
+                    btn.className = (val === amount)
+                        ? "px-2.5 py-1 rounded-lg font-bold bg-accent-day"
+                        : "px-2.5 py-1 rounded-lg font-semibold bg-black/10 hover:bg-black/15";
+                }
+            });
+        }
+
+        function toggleFaq(id) {
+            const p = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            if (p.classList.contains('hidden')) {
+                p.classList.remove('hidden');
+                icon.textContent = '−';
+            } else {
+                p.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 5. LIVE WHITE-LABEL STUDIO CUSTOMIZER FUNCTIONS
+        // -----------------------------------------------------------------
+        function toggleStudioDrawer() {
+            const drawer = document.getElementById('studioDrawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function setDeviceView(device) {
+            const wrapper = document.getElementById('appViewportWrapper');
+            const btnDesktop = document.getElementById('btnViewDesktop');
+            const btnMobile = document.getElementById('btnViewMobile');
+
+            if (device === 'mobile') {
+                wrapper.classList.add('viewport-mobile-wrapper');
+                btnMobile.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition";
+                btnDesktop.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+            } else {
+                wrapper.classList.remove('viewport-mobile-wrapper');
+                btnDesktop.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white transition";
+                btnMobile.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+            }
+        }
+
+        function setQuickBrand(name) {
+            document.getElementById('inputBrandName').value = name;
+            updateBrandIdentity();
+        }
+
+        function updateBrandIdentity() {
+            const name = document.getElementById('inputBrandName').value.trim() || 'AuraSolar';
+            const layout = document.getElementById('selectLogoLayout').value;
+
+            document.querySelectorAll('.brand-name-target').forEach(el => {
+                el.textContent = name;
+            });
+
+            const headerBrandText = document.getElementById('headerBrandText');
+            const headerLogoContainer = document.getElementById('headerLogoContainer');
+
+            if (layout === 'icon-only') {
+                headerBrandText.classList.add('hidden');
+                headerLogoContainer.classList.remove('mx-auto');
+            } else if (layout === 'icon-and-name') {
+                headerBrandText.classList.remove('hidden');
+                headerLogoContainer.classList.remove('mx-auto');
+            } else if (layout === 'centered') {
+                headerBrandText.classList.remove('hidden');
+                headerLogoContainer.classList.add('mx-auto');
+            }
+
+            // Refresh calculator subtitle if in day mode
+            if (calcMode === 'day') {
+                setCalculatorMode('day');
+            }
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedLogoDataUrl = e.target.result;
+                const imgHtml = `<img src="${uploadedLogoDataUrl}" alt="Logo" class="h-9 w-auto object-contain rounded"/>`;
+                document.getElementById('customLogoWrapper').innerHTML = imgHtml;
+                document.getElementById('footerLogoTarget').innerHTML = `<img src="${uploadedLogoDataUrl}" alt="Logo" class="h-12 w-auto object-contain rounded"/>`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setDayColor(hex, textHex) {
+            document.documentElement.style.setProperty('--accent-day', hex);
+            document.documentElement.style.setProperty('--accent-day-text', textHex || '#0f172a');
+        }
+
+        function setNightColor(hex, textHex) {
+            document.documentElement.style.setProperty('--accent-night', hex);
+            document.documentElement.style.setProperty('--accent-night-text', textHex || '#06281e');
+        }
+
+        function setEditorialBg(bgHex, textHex) {
+            document.documentElement.style.setProperty('--bg-editorial', bgHex);
+            document.documentElement.style.setProperty('--text-editorial', textHex);
+        }
+
+        function setPetrolBg(bgHex) {
+            document.documentElement.style.setProperty('--bg-petrol', bgHex);
+        }
+
+        function updateMenuStyle() {
+            const style = document.getElementById('selectMenuStyle').value;
+            const inlineNav = document.getElementById('desktopInlineNav');
+            if (style === 'inline') {
+                inlineNav.classList.remove('hidden');
+                inlineNav.classList.add('flex');
+            } else {
+                inlineNav.classList.add('hidden');
+                inlineNav.classList.remove('flex');
+            }
+        }
+
+        function changePhotoPack(pack) {
+            const nightBg = document.getElementById('bgPhotoNight');
+            const dayBg = document.getElementById('bgPhotoDay');
+            const editorialBg = document.getElementById('editorialHeroBg');
+
+            if (pack === 'editorial') {
+                nightBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=85')";
+                dayBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=85')";
+                editorialBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1600&q=85')";
+            } else if (pack === 'architectural') {
+                nightBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85')";
+                dayBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1600&q=85')";
+                editorialBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85')";
+            } else if (pack === 'agro') {
+                nightBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=85')";
+                dayBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1600&q=85')";
+                editorialBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85')";
+            }
+        }
+
+        function setCustomHeroPhoto(url) {
+            if (!url || !url.startsWith('http')) return;
+            document.getElementById('bgPhotoNight').style.backgroundImage = `url('${url}')`;
+            document.getElementById('bgPhotoDay').style.backgroundImage = `url('${url}')`;
+            document.getElementById('editorialHeroBg').style.backgroundImage = `url('${url}')`;
+        }
+
+        function toggleCleanPreview(hideStudio) {
+            const toolbar = document.getElementById('studioToolbar');
+            const restoreBtn = document.getElementById('restoreStudioBtn');
+            if (hideStudio) {
+                toolbar.classList.add('hidden');
+                restoreBtn.classList.remove('hidden');
+                restoreBtn.classList.add('flex');
+            } else {
+                toolbar.classList.remove('hidden');
+                restoreBtn.classList.add('hidden');
+                restoreBtn.classList.remove('flex');
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 6. STANDALONE CLEAN PORTFOLIO HTML GENERATOR & DOWNLOADER
+        // -----------------------------------------------------------------
+        function downloadCleanPortfolioHTML() {
+            // Ensure desktop view before cloning
+            setDeviceView('desktop');
+
+            const clone = document.documentElement.cloneNode(true);
+
+            // Remove the Studio Customizer Toolbar and Restore Button from the exported file
+            const studioBar = clone.querySelector('#studioToolbar');
+            if (studioBar) studioBar.remove();
+            const restoreBtn = clone.querySelector('#restoreStudioBtn');
+            if (restoreBtn) restoreBtn.remove();
+
+            // Preserve current inline CSS variables on root
+            const currentRootStyle = document.documentElement.getAttribute('style') || '';
+            if (currentRootStyle) {
+                clone.setAttribute('style', currentRootStyle);
+            }
+
+            const brandSlug = (document.getElementById('inputBrandName').value || 'aura-solar')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-');
+
+            const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `demo-${brandSlug}-portafolio.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // -----------------------------------------------------------------
+        // 7. LEAD MODAL & NEWSLETTER
+        // -----------------------------------------------------------------
+        function openLeadModal(source) {
+            const modal = document.getElementById('leadModal');
+            document.getElementById('leadFormBox').classList.remove('hidden');
+            document.getElementById('leadSuccessBox').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLeadModal() {
+            const modal = document.getElementById('leadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitLeadForm(e) {
+            e.preventDefault();
+            document.getElementById('leadFormBox').classList.add('hidden');
+            document.getElementById('leadSuccessBox').classList.remove('hidden');
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            document.getElementById('footerEmailInput').value = '';
+            document.getElementById('footerNewsletterMsg').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
