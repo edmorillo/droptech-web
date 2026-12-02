@@ -75,50 +75,50 @@
     <section class="h3d-track" id="inicio">
         <div class="h3d-sticky" id="h3d-sticky">
 
-            <!-- Texto principal (se desvanece apenas empezás a bajar) -->
-            <div class="h3d-intro" id="h3d-intro">
-                <div class="h3d-intro-box">
-                    <span class="subtitle">MANTENIMIENTO & OPTIMIZACIÓN DIGITAL</span>
-                    <h1>Potenciamos el rendimiento de tus equipos</h1>
-                    <p>Especialistas en software informático, armado de PC Gamer a medida y limpieza profunda de hardware para consolas y computadoras.</p>
-                    <div class="buttons">
-                        <a href="#precios" class="btn-primary">Ver Lista de Precios</a>
-                        <a href="#productos" class="btn-secondary">Ver Equipos y Accesorios</a>
-                    </div>
-                </div>
+            <!-- 1. TÍTULO ARRIBA DE LA PC -->
+            <div class="h3d-header-top" id="h3d-header-top">
+                <span class="subtitle">MANTENIMIENTO & OPTIMIZACIÓN DIGITAL</span>
+                <h1>Potenciamos el rendimiento de tus equipos</h1>
             </div>
 
-            <!-- Indicador sutil de scroll -->
-            <div class="h3d-scroll-cue" id="h3d-scroll-cue">
-                <span>Deslizá para desarmar</span>
-                <i class="fa-solid fa-chevron-down"></i>
-            </div>
-
-            <!-- Escenario 3D + Puntos Neón Clicables -->
-            <div class="h3d-stage">
+            <!-- 2. PC GAMER EN EL CENTRO + HOTSPOTS CALIBRADOS -->
+            <div class="h3d-stage" id="h3d-stage">
                 <canvas id="h3d-canvas" class="h3d-canvas"></canvas>
 
                 <div class="h3d-hotspots" id="h3d-hotspots">
-                    <button type="button" class="h3d-dot" data-part="gpu" style="left: 26%; top: 58%;" aria-label="Placa de Video">
+                    <button type="button" class="h3d-dot" data-part="gpu" style="left: 22%; top: 54%;" aria-label="Placa de Video">
                         <span class="h3d-dot-label">Placa de Video</span>
                     </button>
-                    <button type="button" class="h3d-dot" data-part="cpu" style="left: 50%; top: 30%;" aria-label="Procesador">
+                    <button type="button" class="h3d-dot" data-part="cpu" style="left: 49%; top: 36%;" aria-label="Procesador">
                         <span class="h3d-dot-label">Procesador & Cooler</span>
                     </button>
-                    <button type="button" class="h3d-dot" data-part="ram" style="left: 72%; top: 38%;" aria-label="Memoria RAM">
+                    <button type="button" class="h3d-dot" data-part="ram" style="left: 64%; top: 43%;" aria-label="Memoria RAM">
                         <span class="h3d-dot-label">Memoria RAM</span>
                     </button>
-                    <button type="button" class="h3d-dot" data-part="ssd" style="left: 70%; top: 64%;" aria-label="SSD NVMe">
+                    <button type="button" class="h3d-dot" data-part="ssd" style="left: 64%; top: 61%;" aria-label="SSD NVMe">
                         <span class="h3d-dot-label">SSD NVMe M.2</span>
                     </button>
-                    <button type="button" class="h3d-dot" data-part="fuente" style="left: 34%; top: 76%;" aria-label="Fuente">
+                    <button type="button" class="h3d-dot h3d-label-bottom" data-part="fuente" style="left: 68%; top: 78%;" aria-label="Fuente">
                         <span class="h3d-dot-label">Fuente 80 Plus</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Píldoras inferiores + Tarjeta de detalle -->
+            <!-- 3. BOTONES ABAJO DE LA PC (Desaparecen al scrollear) -->
+            <div class="h3d-footer-intro" id="h3d-footer-intro">
+                <div class="buttons">
+                    <a href="#precios" class="btn-primary">Ver Lista de Precios</a>
+                    <a href="#productos" class="btn-secondary">Ver Equipos y Accesorios</a>
+                </div>
+                <div class="h3d-scroll-cue">
+                    <span>Deslizá para desarmar</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <!-- 4. PÍLDORAS Y TARJETA DE DETALLE (Aparecen cuando se abre la PC) -->
             <div class="h3d-hud-bottom" id="h3d-hud-bottom">
+                <div class="h3d-hud-tip">Tocá un componente para ver detalles</div>
                 <div class="h3d-pills">
                     <button type="button" class="h3d-pill" data-part="gpu"><span></span> Placa de Video</button>
                     <button type="button" class="h3d-pill" data-part="cpu"><span></span> Procesador</button>

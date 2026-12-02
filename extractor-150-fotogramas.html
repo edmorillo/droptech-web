@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Extractor 150 Frames WebP | Computadoras Lei</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #070A0F; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .box { background: #111622; border: 1px solid rgba(0,240,255,0.25); border-radius: 16px; padding: 30px; max-width: 620px; width: 100%; text-align: center; }
+        h2 { color: #00F0FF; margin-top: 0; }
+        p { color: #94A3B8; font-size: 14px; }
+        input[type="file"] { margin: 15px 0; padding: 12px; background: #070A0F; border: 1px dashed #00F0FF; border-radius: 10px; width: 100%; box-sizing: border-box; color: #fff; cursor: pointer; }
+        button { background: #00F0FF; color: #070A0F; border: none; padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 15px; cursor: pointer; margin-top: 10px; }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        .bar-wrap { width: 100%; height: 10px; background: #1e293b; border-radius: 10px; overflow: hidden; margin: 20px 0 10px 0; display: none; }
+        .bar { height: 100%; width: 0%; background: #00F0FF; transition: width 0.1s; }
+        #status { font-size: 13px; color: #00ff66; min-height: 20px; }
+        canvas { max-width: 100%; border-radius: 8px; margin-top: 15px; display: none; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Convertidor Fluido (150 Frames WebP)</h2>
+        <p>Seleccioná tu video limpio de 10 segundos. Genera <b>150 fotogramas optimizados</b> y saltea automáticamente si el inicio está en negro.</p>
+        <input type="file" id="video-input" accept="video/*">
+        <button id="btn-run" disabled>Extraer 150 fotogramas y descargar ZIP</button>
+        <div class="bar-wrap" id="bar-wrap"><div class="bar" id="bar"></div></div>
+        <div id="status"></div>
+        <canvas id="preview"></canvas>
+    </div>
+
+    <script>
+        const input = document.getElementById('video-input');
+        const btn = document.getElementById('btn-run');
+        const barWrap = document.getElementById('bar-wrap');
+        const bar = document.getElementById('bar');
+        const statusEl = document.getElementById('status');
+        const canvas = document.getElementById('preview');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        let videoFile = null;
+        const TOTAL_FRAMES = 150;
+
+        input.addEventListener('change', (e) => {
+            videoFile = e.target.files[0] || null;
+            btn.disabled = !videoFile;
+            statusEl.textContent = videoFile ? `Listo para procesar: ${videoFile.name}` : '';
+        });
+
+        function seekTo(video, time) {
+            return new Promise((resolve) => {
+                if (Math.abs(video.currentTime - time) < 0.002) return resolve();
+                const onSeeked = () => { video.removeEventListener('seeked', onSeeked); resolve(); };
+                video.addEventListener('seeked', onSeeked);
+                video.currentTime = time;
+            });
+        }
+
+        function brilloPromedio() {
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let suma = 0, cuenta = 0;
+            for (let i = 0; i < data.length; i += 64) {
+                suma += (data[i] + data[i + 1] + data[i + 2]) / 3;
+                cuenta++;
+            }
+            return cuenta ? suma / cuenta : 0;
+        }
+
+        btn.addEventListener('click', async () => {
+            if (!videoFile) return;
+            btn.disabled = true;
+            barWrap.style.display = 'block';
+            canvas.style.display = 'block';
+            statusEl.textContent = 'Analizando inicio del video...';
+
+            const video = document.createElement('video');
+            video.muted = true;
+            video.playsInline = true;
+            video.src = URL.createObjectURL(videoFile);
+
+            await new Promise(res => video.addEventListener('loadedmetadata', res, { once: true }));
+
+            const maxW = 1080;
+            const scale = Math.min(1, maxW / video.videoWidth);
+            canvas.width = Math.round(video.videoWidth * scale);
+            canvas.height = Math.round(video.videoHeight * scale);
+
+            // Detecta el primer instante con imagen real (evita pantalla negra al inicio)
+            let inicioUtil = 0;
+            for (let t = 0; t <= Math.min(1.5, video.duration * 0.2); t += 0.05) {
+                await seekTo(video, t);
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                if (brilloPromedio() > 7) {
+                    inicioUtil = t;
+                    break;
+                }
+            }
+
+            const zip = new JSZip();
+            const finUtil = Math.max(inicioUtil + 0.5, video.duration - 0.08);
+            const rango = finUtil - inicioUtil;
+
+            for (let i = 0; i < TOTAL_FRAMES; i++) {
+                const t = inicioUtil + (i / (TOTAL_FRAMES - 1)) * rango;
+                await seekTo(video, t);
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+                const blob = await new Promise(res => canvas.toBlob(res, 'image/webp', 0.76));
+                const num = String(i + 1).padStart(3, '0');
+                zip.file(`frame_${num}.webp`, blob);
+
+                const pct = Math.round(((i + 1) / TOTAL_FRAMES) * 100);
+                bar.style.width = pct + '%';
+                statusEl.textContent = `Extrayendo fotograma ${i + 1} de ${TOTAL_FRAMES} (${pct}%)...`;
+            }
+
+            statusEl.textContent = 'Empaquetando ZIP...';
+            const content = await zip.generateAsync({ type: 'blob' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(content);
+            a.download = 'pc-frames-150.zip';
+            a.click();
+
+            statusEl.textContent = '¡Listo! Borrá los 80 viejos de assets/img/pc-frames/ y pegá estos 150 nuevos.';
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>

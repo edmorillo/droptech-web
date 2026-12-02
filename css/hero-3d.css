@@ -1,13 +1,11 @@
 /* =========================================================
-   HERO 3D SCROLLYTELLING - COMPUTADORAS LEI (PREFIJO h3d-)
+   HERO 3D SCROLLYTELLING v2 - COMPUTADORAS LEI (PREFIJO h3d-)
    ========================================================= */
 
-/* Override seguro: overflow-x: clip mantiene sin scroll lateral pero PERMITE position: sticky */
 body {
     overflow-x: clip !important;
 }
 
-/* Pista de scroll invisible que controla el tiempo de la animación */
 .h3d-track {
     position: relative;
     width: 100%;
@@ -15,134 +13,150 @@ body {
     background: #070A0F;
 }
 
-/* Pantalla fijada mientras el usuario scrollea */
 .h3d-sticky {
     position: sticky;
     top: 0;
     width: 100%;
     height: 100vh;
-    padding-top: 72px; /* Respeta la altura del navbar fijo */
+    height: 100dvh;
+    padding: 84px 20px 24px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 52%, #0e1628 0%, #070A0F 72%);
+    background: #070A0F;
 }
 
-/* Compensa el zoom: 0.9 del escritorio para que cubra el 100% de la pantalla */
+/* Compensa zoom: 0.9 en escritorio */
 @media (min-width: 1024px) {
     .h3d-sticky {
         height: 111.2vh;
+        padding: 96px 24px 32px 24px;
     }
 }
 
-/* Contenedor 16:9 que mantiene canvas y puntos neón siempre sincronizados */
+/* =========================================================
+   BLOQUE SUPERIOR: TÍTULO (Arriba de la PC, se va al bajar)
+   ========================================================= */
+.h3d-header-top {
+    position: relative;
+    z-index: 25;
+    text-align: center;
+    max-width: 820px;
+    flex-shrink: 0;
+    will-change: opacity, transform;
+}
+
+.h3d-header-top.is-hidden {
+    pointer-events: none;
+}
+
+.h3d-header-top .subtitle {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3.5px;
+    color: #00F0FF;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.h3d-header-top h1 {
+    font-size: clamp(1.65rem, 3.4vw, 2.85rem);
+    line-height: 1.15;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================================
+   BLOQUE CENTRAL: PC GAMER 3D + PUNTOS NEÓN
+   ========================================================= */
 .h3d-stage {
     position: relative;
-    width: min(94vw, 1140px);
+    width: min(94vw, 1080px);
     aspect-ratio: 16 / 9;
-    max-height: 76vh;
+    max-height: 58vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: auto 0;
+    transition: transform 0.35s ease;
+    will-change: transform;
 }
 
-/* Canvas 3D fundido sin bordes con el fondo oscuro */
+/* Cuando se van el título y los botones, la PC gana más tamaño */
+.h3d-stage.is-expanded {
+    transform: scale(1.1);
+}
+
 .h3d-canvas {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
-    mix-blend-mode: lighten;
-    -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
-    mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+}
+
+/* Difuminado liviano de bordes (reemplaza mask-image + mix-blend-mode) */
+.h3d-stage::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    z-index: 5;
+    background: radial-gradient(ellipse 74% 72% at 50% 50%, transparent 62%, #070A0F 98%);
 }
 
 /* =========================================================
-   CAPA 1: TEXTO HERO INICIAL (0% a 18% del scroll)
+   BLOQUE INFERIOR INICIAL: BOTONES (Abajo de la PC, se van al bajar)
    ========================================================= */
-.h3d-intro {
-    position: absolute;
-    inset: 72px 20px 20px 20px;
+.h3d-footer-intro {
+    position: relative;
     z-index: 25;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    pointer-events: auto;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    gap: 14px;
+    flex-shrink: 0;
+    will-change: opacity, transform;
 }
 
-.h3d-intro.is-hidden {
+.h3d-footer-intro.is-hidden {
     pointer-events: none;
 }
 
-.h3d-intro-box {
-    max-width: 820px;
-    padding: 24px 32px;
-    border-radius: 22px;
-    background: radial-gradient(circle, rgba(7, 10, 15, 0.72) 0%, rgba(7, 10, 15, 0.25) 75%, transparent 100%);
-}
-
-.h3d-intro .subtitle {
-    display: inline-block;
-    font-size: 13px;
-    letter-spacing: 4px;
-    color: #00F0FF;
-    font-weight: 700;
-    margin-bottom: 14px;
-    text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
-}
-
-.h3d-intro h1 {
-    font-size: clamp(2rem, 4.6vw, 3.6rem);
-    line-height: 1.15;
-    font-weight: 800;
-    margin-bottom: 18px;
-    color: #fff;
-    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
-}
-
-.h3d-intro p {
-    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-    color: #cbd5e1;
-    margin-bottom: 30px;
-    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9);
+.h3d-footer-intro .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .h3d-scroll-cue {
-    position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 26;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     color: #00F0FF;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     pointer-events: none;
-    transition: opacity 0.3s ease;
 }
 
 .h3d-scroll-cue i {
-    font-size: 16px;
+    font-size: 14px;
     animation: h3dBounce 1.6s infinite;
 }
 
 @keyframes h3dBounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
+    50% { transform: translateY(5px); }
 }
 
 /* =========================================================
-   CAPA 2: HOTSPOTS NEÓN SOBRE LA PC ABIERTA (Pausa central)
+   HOTSPOTS NEÓN SOBRE LA PC ABIERTA
    ========================================================= */
 .h3d-hotspots {
     position: absolute;
@@ -150,7 +164,7 @@ body {
     z-index: 30;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.3s ease;
 }
 
 .h3d-hotspots.is-visible {
@@ -161,8 +175,8 @@ body {
 .h3d-dot {
     position: absolute;
     transform: translate(-50%, -50%);
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: rgba(0, 240, 255, 0.22);
     border: 2px solid #00F0FF;
@@ -170,8 +184,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 16px rgba(0, 240, 255, 0.65);
+    transition: transform 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.65);
+    padding: 0;
 }
 
 .h3d-dot::before {
@@ -198,11 +213,11 @@ body {
 
 .h3d-dot-label {
     position: absolute;
-    top: -34px;
+    top: -32px;
     left: 50%;
     transform: translateX(-50%);
     background: rgba(11, 15, 23, 0.92);
-    border: 1px solid rgba(0, 240, 255, 0.5);
+    border: 1px solid rgba(0, 240, 255, 0.55);
     color: #fff;
     font-size: 11px;
     font-weight: 600;
@@ -213,11 +228,17 @@ body {
     transition: all 0.25s ease;
 }
 
+/* Etiqueta debajo del punto (para Fuente 80 Plus, evita chocar con SSD) */
+.h3d-dot.h3d-label-bottom .h3d-dot-label {
+    top: auto;
+    bottom: -32px;
+}
+
 .h3d-dot:hover,
 .h3d-dot.is-active {
     transform: translate(-50%, -50%) scale(1.22);
     background: #00F0FF;
-    box-shadow: 0 0 28px #00F0FF;
+    box-shadow: 0 0 26px #00F0FF;
     z-index: 35;
 }
 
@@ -228,32 +249,38 @@ body {
 }
 
 .h3d-hotspots.has-focus .h3d-dot:not(.is-active) {
-    opacity: 0.32;
+    opacity: 0.3;
 }
 
 /* =========================================================
-   CAPA 3: HUD INFERIOR (Píldoras rápidas + Tarjeta de Info)
+   HUD INFERIOR (Píldoras rápidas + Tarjeta de detalle)
    ========================================================= */
 .h3d-hud-bottom {
     position: absolute;
-    bottom: 22px;
+    bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(18px);
-    width: min(94vw, 760px);
+    transform: translateX(-50%) translateY(16px);
+    width: min(92vw, 760px);
     z-index: 40;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .h3d-hud-bottom.is-visible {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
     pointer-events: auto;
+}
+
+.h3d-hud-tip {
+    font-size: 11.5px;
+    color: #94A3B8;
+    letter-spacing: 0.3px;
 }
 
 .h3d-pills {
@@ -264,7 +291,7 @@ body {
 }
 
 .h3d-pill {
-    background: rgba(17, 22, 34, 0.92);
+    background: rgba(17, 22, 34, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: #cbd5e1;
     padding: 7px 14px;
@@ -277,7 +304,6 @@ body {
     gap: 7px;
     transition: all 0.25s ease;
     font-family: 'Poppins', sans-serif;
-    backdrop-filter: blur(8px);
 }
 
 .h3d-pill span {
@@ -297,22 +323,21 @@ body {
 
 .h3d-info-card {
     width: 100%;
-    background: rgba(17, 22, 34, 0.95);
-    border: 1px solid rgba(0, 240, 255, 0.4);
+    background: rgba(17, 22, 34, 0.96);
+    border: 1px solid rgba(0, 240, 255, 0.45);
     border-radius: 14px;
-    padding: 16px 22px;
+    padding: 15px 20px;
     display: none;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     text-align: left;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
 }
 
 .h3d-info-card.is-open {
     display: flex;
-    animation: h3dPop 0.25s ease;
+    animation: h3dPop 0.22s ease;
 }
 
 @keyframes h3dPop {
@@ -322,7 +347,7 @@ body {
 
 .h3d-info-text h4 {
     color: #00F0FF;
-    font-size: 16px;
+    font-size: 15.5px;
     margin-bottom: 4px;
 }
 
@@ -371,30 +396,68 @@ body {
 }
 
 /* =========================================================
-   RESPONSIVE CELULAR
+   RESPONSIVE CELULAR (Etiquetas visibles + libre de WhatsApp)
    ========================================================= */
 @media (max-width: 768px) {
     .h3d-track {
-        height: 320vh;
+        height: 310vh;
+    }
+
+    .h3d-sticky {
+        padding: 78px 14px 100px 14px;
+    }
+
+    .h3d-header-top .subtitle {
+        font-size: 10.5px;
+        letter-spacing: 2.5px;
+    }
+
+    .h3d-header-top h1 {
+        font-size: 1.55rem;
     }
 
     .h3d-stage {
         width: 100vw;
-        max-height: 50vh;
-        margin-bottom: 65px;
+        max-height: 44vh;
     }
 
-    .h3d-intro-box {
-        padding: 16px;
+    .h3d-stage.is-expanded {
+        transform: scale(1.04) translateY(-24px);
+    }
+
+    .h3d-footer-intro .btn-primary,
+    .h3d-footer-intro .btn-secondary {
+        padding: 12px 22px;
+        font-size: 13.5px;
     }
 
     .h3d-dot {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
     }
 
+    .h3d-dot::before {
+        width: 6px;
+        height: 6px;
+    }
+
+    /* Etiquetas compactas y legibles en celular */
     .h3d-dot-label {
-        display: none; /* En celu limpiamos la foto y mandamos la selección a las píldoras */
+        display: block;
+        font-size: 9px;
+        padding: 2px 7px;
+        top: -24px;
+    }
+
+    .h3d-dot.h3d-label-bottom .h3d-dot-label {
+        top: auto;
+        bottom: -24px;
+    }
+
+    /* Elevado por encima del botón flotante de WhatsApp */
+    .h3d-hud-bottom {
+        bottom: 98px;
+        width: 94vw;
     }
 
     .h3d-pill {
@@ -405,7 +468,15 @@ body {
     .h3d-info-card {
         flex-direction: column;
         text-align: center;
-        padding: 14px;
+        padding: 13px 14px;
+    }
+
+    .h3d-info-text h4 {
+        font-size: 14.5px;
+    }
+
+    .h3d-info-text p {
+        font-size: 12px;
     }
 
     .h3d-info-actions {
