@@ -105,6 +105,13 @@
             return -1;
         }
 
+        function obtenerFondoPagina() {
+            const bg = getComputedStyle(document.body).backgroundColor;
+            if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') return '#070A0F';
+            return bg;
+        }
+        const colorFondoWeb = obtenerFondoPagina();
+
         function dibujarFrame(index) {
             const deseado = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(index)));
             const idx = buscarMasCercanoListo(deseado);
@@ -116,7 +123,16 @@
                     canvas.height = img.naturalHeight;
                     canvasSized = true;
                 }
+                // 1. Dibuja el fotograma al 100% de su brillo real (sin oscurecer piezas)
+                ctx.globalCompositeOperation = 'source-over';
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                // 2. Pinta los negros del fondo con el color exacto de tu página
+                ctx.globalCompositeOperation = 'lighten';
+                ctx.fillStyle = colorFondoWeb;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.globalCompositeOperation = 'source-over';
+
                 ultimoDibujado = idx;
             }
         }
