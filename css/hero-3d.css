@@ -1,5 +1,5 @@
 /* =========================================================
-   HERO 3D SCROLLYTELLING v2 - COMPUTADORAS LEI (PREFIJO h3d-)
+   HERO 3D SCROLLYTELLING v3 - COMPUTADORAS LEI (PREFIJO h3d-)
    ========================================================= */
 
 body {
@@ -10,7 +10,8 @@ body {
     position: relative;
     width: 100%;
     height: 360vh;
-    background: #070A0F;
+    background: var(--color-fondo, #070A0F);
+    z-index: 1;
 }
 
 .h3d-sticky {
@@ -25,7 +26,7 @@ body {
     align-items: center;
     justify-content: space-between;
     overflow: hidden;
-    background: #070A0F;
+    background: var(--color-fondo, #070A0F);
 }
 
 /* Compensa zoom: 0.9 en escritorio */
@@ -71,7 +72,7 @@ body {
 }
 
 /* =========================================================
-   BLOQUE CENTRAL: PC GAMER 3D + PUNTOS NEÓN
+   BLOQUE CENTRAL: PC GAMER 3D + FUSIÓN EXACTA CON EL FONDO
    ========================================================= */
 .h3d-stage {
     position: relative;
@@ -82,30 +83,47 @@ body {
     align-items: center;
     justify-content: center;
     margin: auto 0;
+    background: var(--color-fondo, #070A0F);
     transition: transform 0.35s ease;
     will-change: transform;
 }
 
-/* Cuando se van el título y los botones, la PC gana más tamaño */
 .h3d-stage.is-expanded {
     transform: scale(1.1);
 }
 
+/* Oscurece el fondo gris del video y lo fusiona con var(--color-fondo) */
 .h3d-canvas {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
+    mix-blend-mode: lighten;
+    filter: contrast(1.16) brightness(0.9);
 }
 
-/* Difuminado liviano de bordes (reemplaza mask-image + mix-blend-mode) */
+/* Fundido en los 4 lados para borrar cualquier corte recto de humo o borde */
 .h3d-stage::after {
     content: '';
     position: absolute;
     inset: -2px;
     pointer-events: none;
     z-index: 5;
-    background: radial-gradient(ellipse 74% 72% at 50% 50%, transparent 62%, #070A0F 98%);
+    background:
+        linear-gradient(
+            to bottom,
+            var(--color-fondo, #070A0F) 0%,
+            rgba(7, 10, 15, 0) 18%,
+            rgba(7, 10, 15, 0) 80%,
+            var(--color-fondo, #070A0F) 100%
+        ),
+        linear-gradient(
+            to right,
+            var(--color-fondo, #070A0F) 0%,
+            rgba(7, 10, 15, 0) 12%,
+            rgba(7, 10, 15, 0) 88%,
+            var(--color-fondo, #070A0F) 100%
+        );
 }
 
 /* =========================================================
@@ -228,7 +246,6 @@ body {
     transition: all 0.25s ease;
 }
 
-/* Etiqueta debajo del punto (para Fuente 80 Plus, evita chocar con SSD) */
 .h3d-dot.h3d-label-bottom .h3d-dot-label {
     top: auto;
     bottom: -32px;
@@ -396,15 +413,22 @@ body {
 }
 
 /* =========================================================
-   RESPONSIVE CELULAR (Etiquetas visibles + libre de WhatsApp)
+   RESPONSIVE CELULAR (Aire superior, menos hueco abajo y sin corte)
    ========================================================= */
 @media (max-width: 768px) {
     .h3d-track {
-        height: 310vh;
+        height: 300vh;
+        margin-bottom: -16vh;
+    }
+
+    #servicios {
+        position: relative;
+        z-index: 2;
+        padding-top: 35px !important;
     }
 
     .h3d-sticky {
-        padding: 78px 14px 100px 14px;
+        padding: 108px 14px 64px 14px;
     }
 
     .h3d-header-top .subtitle {
@@ -441,7 +465,6 @@ body {
         height: 6px;
     }
 
-    /* Etiquetas compactas y legibles en celular */
     .h3d-dot-label {
         display: block;
         font-size: 9px;
@@ -454,7 +477,6 @@ body {
         bottom: -24px;
     }
 
-    /* Elevado por encima del botón flotante de WhatsApp */
     .h3d-hud-bottom {
         bottom: 98px;
         width: 94vw;
