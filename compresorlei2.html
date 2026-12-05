@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compresor Pro | Computadoras Lei</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect x='2' y='7' width='16' height='11' rx='1.5' stroke='%2300F0FF' stroke-width='2'/%3E%3Cpath d='M6 18L4 23H16L14 18' stroke='%2300F0FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='21' y='5' width='8' height='18' rx='1.5' stroke='%2300F0FF' stroke-width='2'/%3E%3Cpath d='M24 8H26' stroke='%2300F0FF' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M24 11H26' stroke='%2300F0FF' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M7 12.5H13M10 9.5V15.5' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        :root {
+            --fondo: #070A0F;
+            --fondo-sec: #0b0f17;
+            --tarjeta: #111622;
+            --cyan: #00F0FF;
+            --cyan-hover: #00c4d4;
+            --verde: #00ff66;
+            --rojo: #ff4a4a;
+            --amarillo: #facc15;
+            --gris: #94A3B8;
+            --borde: rgba(0, 240, 255, 0.16);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #101626 0%, var(--fondo) 65%);
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* HEADER */
+        .topbar {
+            background: rgba(11, 15, 23, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            padding: 16px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .logo-svg {
+            width: 34px;
+            height: 34px;
+            filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6));
+        }
+
+        .badge-tool {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 1080px;
+            margin: 34px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-mini {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .hero-mini h1 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero-mini p {
+            color: var(--gris);
+            font-size: 14px;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* PANELES */
+        .card {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--cyan);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* CONFIGURACIÓN */
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gris);
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .field label span {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 9px;
+            background: var(--fondo);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 13.5px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.12);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--cyan);
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        /* ZONA DRAG & DROP */
+        .dropzone {
+            border: 2px dashed rgba(0, 240, 255, 0.35);
+            background: rgba(7, 10, 15, 0.65);
+            border-radius: 14px;
+            padding: 38px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--cyan);
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+        }
+
+        .dropzone i {
+            font-size: 42px;
+            color: var(--cyan);
+            margin-bottom: 12px;
+        }
+
+        .dropzone h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .dropzone p {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        .dropzone .limit-pill {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 11.5px;
+            color: var(--amarillo);
+            background: rgba(250, 204, 21, 0.08);
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        #file-input { display: none; }
+
+        /* BOTONES */
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 13px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: all 0.25s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-primary {
+            background: var(--cyan);
+            color: var(--fondo);
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.28);
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--cyan-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--verde);
+            color: #000;
+            box-shadow: 0 6px 20px rgba(0, 255, 102, 0.25);
+            display: none;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 74, 74, 0.1);
+            color: var(--rojo);
+            border: 1px solid rgba(255, 74, 74, 0.35);
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: rgba(255, 74, 74, 0.2);
+        }
+
+        /* BARRA DE PROGRESO Y ESTADÍSTICAS */
+        .progress-section {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--fondo-sec);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan), var(--verde));
+            transition: width 0.2s ease;
+        }
+
+        .stats-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .stat-box {
+            background: var(--fondo);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        .stat-box small {
+            display: block;
+            color: var(--gris);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .stat-box strong {
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .stat-box.highlight strong {
+            color: var(--verde);
+        }
+
+        /* LISTA DE ARCHIVOS */
+        .file-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .file-count {
+            font-size: 13px;
+            color: var(--gris);
+        }
+
+        .file-count b { color: var(--cyan); }
+
+        .file-list {
+            max-height: 360px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+
+        .file-list::-webkit-scrollbar { width: 6px; }
+        .file-list::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.25); border-radius: 10px; }
+
+        .file-row {
+            display: grid;
+            grid-template-columns: 38px 1fr auto auto;
+            align-items: center;
+            gap: 12px;
+            background: var(--fondo-sec);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .file-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.08);
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .file-icon.vid {
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--amarillo);
+        }
+
+        .file-meta {
+            min-width: 0;
+        }
+
+        .file-name {
+            color: #fff;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-sizes {
+            font-size: 11.5px;
+            color: var(--gris);
+        }
+
+        .file-sizes .saved {
+            color: var(--verde);
+            font-weight: 600;
+        }
+
+        .status-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .status-wait { background: rgba(148, 163, 184, 0.12); color: var(--gris); }
+        .status-run  { background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
+        .status-done { background: rgba(0, 255, 102, 0.14); color: var(--verde); }
+        .status-err  { background: rgba(255, 74, 74, 0.14); color: var(--rojo); }
+
+        .btn-remove {
+            background: transparent;
+            border: none;
+            color: var(--gris);
+            cursor: pointer;
+            font-size: 15px;
+            padding: 4px 6px;
+            transition: 0.2s;
+        }
+
+        .btn-remove:hover { color: var(--rojo); }
+
+        .empty-msg {
+            text-align: center;
+            color: var(--gris);
+            padding: 28px 10px;
+            font-size: 13.5px;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--tarjeta);
+            border: 1px solid var(--cyan);
+            color: #fff;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            display: none;
+            z-index: 9999;
+        }
+
+        @media (max-width: 640px) {
+            .card { padding: 18px; }
+            .file-row { grid-template-columns: 32px 1fr auto; }
+            .status-tag { grid-column: 2 / 4; justify-self: start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <svg class="logo-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="7" width="16" height="11" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                <path d="M6 18L4 23H16L14 18" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="21" y="5" width="8" height="18" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                <path d="M24 8H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M24 11H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M7 12.5H13M10 9.5V15.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Computadoras Lei</span>
+        </div>
+        <span class="badge-tool"><i class="fa-solid fa-bolt"></i> Compresor Local Pro</span>
+    </header>
+
+    <main class="container">
+        <div class="hero-mini">
+            <h1>Optimizador Masivo de Fotos y Videos</h1>
+            <p>Reducí el peso de hasta 100 archivos al instante en tu PC sin subir nada a internet y descargá todo empaquetado en un ZIP compatible con Windows.</p>
+        </div>
+
+        <!-- 1. CONFIGURACIÓN -->
+        <section class="card">
+            <div class="card-title"><i class="fa-solid fa-sliders"></i> Configuración de Salida</div>
+            <div class="config-grid">
+                <div class="field">
+                    <label>Formato de Fotos</label>
+                    <select id="opt-format">
+                        <option value="image/webp" selected>WebP (Más liviano - Recomendado)</option>
+                        <option value="image/jpeg">JPEG (Máxima compatibilidad)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Resolución Máx. (Ancho)</label>
+                    <select id="opt-maxwidth">
+                        <option value="1280" selected>1280 px (Ideal Web / Chat)</option>
+                        <option value="1600">1600 px (Alta nitidez)</option>
+                        <option value="1920">1920 px (Full HD)</option>
+                        <option value="0">Mantener original</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Calidad de Fotos <span id="lbl-quality">78%</span></label>
+                    <input type="range" id="opt-quality" min="40" max="95" value="78">
+                </div>
+
+                <div class="field">
+                    <label>Compresión de Videos</label>
+                    <select id="opt-video-bitrate">
+                        <option value="1500000" selected>Equilibrada (720p · ~1.5 Mbps)</option>
+                        <option value="2500000">Alta (1080p · ~2.5 Mbps)</option>
+                        <option value="850000">Ultra liviana (720p · ~850 Kbps)</option>
+                    </select>
+                </div>
+
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label>Nombre del archivo .ZIP a descargar</label>
+                    <input type="text" id="opt-zipname" placeholder="ComputadorasLei_2026-12-05">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CARGA DE ARCHIVOS -->
+        <section class="card">
+            <div class="card-title"><i class="fa-solid fa-cloud-arrow-up"></i> Cargar Archivos</div>
+
+            <div class="dropzone" id="dropzone">
+                <i class="fa-solid fa-photo-film"></i>
+                <h3>Arrastrá tus fotos o videos acá (o hacé clic para elegir)</h3>
+                <p>Acepta JPG, PNG, WebP, MP4, MOV y WebM · Todo se procesa localmente en tu navegador.</p>
+                <span class="limit-pill"><i class="fa-solid fa-layer-group"></i> Hasta 100 archivos por lote</span>
+                <input type="file" id="file-input" accept="image/*,video/*" multiple>
+            </div>
+
+            <div class="actions-bar">
+                <button class="btn btn-primary" id="btn-process" disabled>
+                    <i class="fa-solid fa-compress"></i> Comprimir y Descargar .ZIP
+                </button>
+                <button class="btn btn-success" id="btn-redownload">
+                    <i class="fa-solid fa-file-zipper"></i> Descargar .ZIP otra vez
+                </button>
+                <button class="btn btn-ghost" id="btn-clear" disabled>
+                    <i class="fa-solid fa-trash-can"></i> Limpiar lista
+                </button>
+            </div>
+
+            <!-- PROGRESO -->
+            <div class="progress-section" id="progress-section">
+                <div class="progress-header">
+                    <span id="progress-text">Preparando...</span>
+                    <strong id="progress-pct" style="color: var(--cyan);">0%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-box">
+                        <small>Peso Original</small>
+                        <strong id="stat-orig">0 MB</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Peso Final</small>
+                        <strong id="stat-final">0 MB</strong>
+                    </div>
+                    <div class="stat-box highlight">
+                        <small>Espacio Ahorrado</small>
+                        <strong id="stat-saved">0%</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. COLA DE ARCHIVOS -->
+        <section class="card">
+            <div class="file-list-header">
+                <div class="card-title" style="margin-bottom: 0;"><i class="fa-solid fa-list-check"></i> Cola de Archivos</div>
+                <div class="file-count">Cargados: <b id="count-files">0</b> / 100</div>
+            </div>
+            <div class="file-list" id="file-list">
+                <div class="empty-msg">Todavía no agregaste archivos.</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const MAX_FILES = 100;
+        let items = []; // { id, file, type: 'img'|'vid', status, newSize }
+        let lastZipBlob = null;
+        let lastZipName = '';
+        let isProcessing = false;
+
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-input');
+        const fileListEl = document.getElementById('file-list');
+        const countEl = document.getElementById('count-files');
+        const btnProcess = document.getElementById('btn-process');
+        const btnRedownload = document.getElementById('btn-redownload');
+        const btnClear = document.getElementById('btn-clear');
+        const qualityInput = document.getElementById('opt-quality');
+        const qualityLabel = document.getElementById('lbl-quality');
+        const zipNameInput = document.getElementById('opt-zipname');
+        const progressSection = document.getElementById('progress-section');
+        const progressText = document.getElementById('progress-text');
+        const progressPct = document.getElementById('progress-pct');
+        const progressFill = document.getElementById('progress-fill');
+        const statsGrid = document.getElementById('stats-grid');
+
+        // Nombre por defecto con la fecha de hoy (YYYY-MM-DD)
+        function setFechaDefault() {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+            const dd = String(hoy.getDate()).padStart(2, '0');
+            zipNameInput.value = `ComputadorasLei_${yyyy}-${mm}-${dd}`;
+        }
+        setFechaDefault();
+
+        qualityInput.addEventListener('input', () => {
+            qualityLabel.textContent = qualityInput.value + '%';
+        });
+
+        function showToast(msg, color = '#00F0FF') {
+            const toast = document.getElementById('toast');
+            toast.style.borderColor = color;
+            toast.innerHTML = msg;
+            toast.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3800);
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes === 0) return '0 KB';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        // Eventos Drag & Drop + Clic
+        dropzone.addEventListener('click', () => { if (!isProcessing) fileInput.click(); });
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (!isProcessing) agregarArchivos(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => {
+            agregarArchivos(e.target.files);
+            fileInput.value = '';
+        });
+
+        function agregarArchivos(fileList) {
+            const nuevos = Array.from(fileList).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+            if (nuevos.length === 0) {
+                showToast('<i class="fa-solid fa-triangle-exclamation"></i> Solo se aceptan imágenes o videos.', '#ff4a4a');
+                return;
+            }
+
+            const disponibles = MAX_FILES - items.length;
+            if (disponibles <= 0) {
+                showToast('<i class="fa-solid fa-hand"></i> Ya llegaste al límite de 100 archivos.', '#facc15');
+                return;
+            }
+
+            let agregados = nuevos.slice(0, disponibles);
+            if (nuevos.length > disponibles) {
+                showToast(`<i class="fa-solid fa-circle-info"></i> Se agregaron ${disponibles} archivos (límite máximo: 100).`, '#facc15');
+            }
+
+            agregados.forEach(file => {
+                items.push({
+                    id: Math.random().toString(36).slice(2, 10),
+                    file,
+                    type: file.type.startsWith('video/') ? 'vid' : 'img',
+                    status: 'wait',
+                    statusText: 'En espera',
+                    newSize: null
+                });
+            });
+
+            btnRedownload.style.display = 'none';
+            renderList();
+        }
+
+        function quitarArchivo(id) {
+            if (isProcessing) return;
+            items = items.filter(it => it.id !== id);
+            renderList();
+        }
+
+        btnClear.addEventListener('click', () => {
+            if (isProcessing) return;
+            items = [];
+            lastZipBlob = null;
+            btnRedownload.style.display = 'none';
+            progressSection.style.display = 'none';
+            statsGrid.style.display = 'none';
+            renderList();
+        });
+
+        function renderList() {
+            countEl.textContent = items.length;
+            btnProcess.disabled = items.length === 0 || isProcessing;
+            btnClear.disabled = items.length === 0 || isProcessing;
+
+            if (items.length === 0) {
+                fileListEl.innerHTML = '<div class="empty-msg">Todavía no agregaste archivos.</div>';
+                return;
+            }
+
+            fileListEl.innerHTML = items.map(it => {
+                const iconClass = it.type === 'vid' ? 'fa-film' : 'fa-image';
+                const boxClass = it.type === 'vid' ? 'file-icon vid' : 'file-icon';
+                const statusClass =
+                    it.status === 'done' ? 'status-done' :
+                    it.status === 'run'  ? 'status-run'  :
+                    it.status === 'err'  ? 'status-err'  : 'status-wait';
+
+                let sizeHtml = formatBytes(it.file.size);
+                if (it.newSize !== null) {
+                    const ahorro = Math.max(0, Math.round((1 - it.newSize / it.file.size) * 100));
+                    sizeHtml += ` ➔ <b>${formatBytes(it.newSize)}</b> <span class="saved">(-${ahorro}%)</span>`;
+                }
+
+                return `
+                    <div class="file-row" id="row-${it.id}">
+                        <div class="${boxClass}"><i class="fa-solid ${iconClass}"></i></div>
+                        <div class="file-meta">
+                            <div class="file-name" title="${it.file.name}">${it.file.name}</div>
+                            <div class="file-sizes">${sizeHtml}</div>
+                        </div>
+                        <span class="status-tag ${statusClass}">${it.statusText}</span>
+                        <button class="btn-remove" onclick="quitarArchivo('${it.id}')" title="Quitar" ${isProcessing ? 'disabled' : ''}>
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // MOTOR 1: COMPRESOR DE IMÁGENES (CANVAS)
+        // ==========================================
+        const imgCanvas = document.createElement('canvas');
+        const imgCtx = imgCanvas.getContext('2d');
+
+        async function comprimirFoto(file, mimeType, quality, maxWidth) {
+            const url = URL.createObjectURL(file);
+            try {
+                const img = await new Promise((resolve, reject) => {
+                    const el = new Image();
+                    el.onload = () => resolve(el);
+                    el.onerror = reject;
+                    el.src = url;
+                });
+
+                let w = img.naturalWidth;
+                let h = img.naturalHeight;
+                if (maxWidth > 0 && w > maxWidth) {
+                    h = Math.round((h * maxWidth) / w);
+                    w = maxWidth;
+                }
+
+                imgCanvas.width = w;
+                imgCanvas.height = h;
+                imgCtx.clearRect(0, 0, w, h);
+
+                if (mimeType === 'image/jpeg') {
+                    imgCtx.fillStyle = '#070A0F';
+                    imgCtx.fillRect(0, 0, w, h);
+                }
+
+                imgCtx.drawImage(img, 0, 0, w, h);
+
+                const blob = await new Promise(res => imgCanvas.toBlob(res, mimeType, quality));
+                if (!blob || blob.size >= file.size) {
+                    return { blob: file, ext: obtenerExtension(file.name) };
+                }
+                const ext = mimeType === 'image/webp' ? '.webp' : '.jpg';
+                return { blob, ext };
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        // ==========================================
+        // MOTOR 2: COMPRESOR DE VIDEOS (NATIVO LOCAL)
+        // ==========================================
+        async function comprimirVideo(file, targetBitrate, onSubProgress) {
+            if (typeof MediaRecorder === 'undefined') {
+                return { blob: file, ext: obtenerExtension(file.name) };
+            }
+
+            const url = URL.createObjectURL(file);
+            const video = document.createElement('video');
+            video.playsInline = true;
+            video.preload = 'auto';
+            video.src = url;
+
+            let audioCtx = null;
+
+            try {
+                await new Promise((res, rej) => {
+                    video.onloadedmetadata = res;
+                    video.onerror = rej;
+                });
+
+                const maxW = targetBitrate >= 2000000 ? 1280 : 960;
+                const scale = Math.min(1, maxW / (video.videoWidth || 1280));
+                const w = Math.max(2, Math.round((video.videoWidth * scale) / 2) * 2);
+                const h = Math.max(2, Math.round((video.videoHeight * scale) / 2) * 2);
+
+                const vCanvas = document.createElement('canvas');
+                vCanvas.width = w;
+                vCanvas.height = h;
+                const vCtx = vCanvas.getContext('2d');
+
+                const canvasStream = vCanvas.captureStream(30);
+                const combinedTracks = [...canvasStream.getVideoTracks()];
+
+                // Intenta conservar el audio en silencio (sin sonar en los parlantes)
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioCtx();
+                    const src = audioCtx.createMediaElementSource(video);
+                    const dest = audioCtx.createMediaStreamDestination();
+                    src.connect(dest);
+                    dest.stream.getAudioTracks().forEach(t => combinedTracks.push(t));
+                } catch (e) {
+                    video.muted = true;
+                }
+
+                const finalStream = new MediaStream(combinedTracks);
+
+                const mimeCandidates = [
+                    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+                    'video/mp4',
+                    'video/webm;codecs=vp9,opus',
+                    'video/webm;codecs=vp8,opus',
+                    'video/webm'
+                ];
+                const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                const recorder = new MediaRecorder(finalStream, {
+                    ...(mimeType ? { mimeType } : {}),
+                    videoBitsPerSecond: targetBitrate
+                });
+
+                const chunks = [];
+                recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+                const stopped = new Promise(res => { recorder.onstop = res; });
+
+                recorder.start(250);
+                await video.play();
+
+                await new Promise((resolve) => {
+                    function draw() {
+                        if (video.ended || video.paused) return;
+                        vCtx.drawImage(video, 0, 0, w, h);
+                        if (video.duration && onSubProgress) {
+                            const pct = Math.min(99, Math.round((video.currentTime / video.duration) * 100));
+                            onSubProgress(pct);
+                        }
+                        requestAnimationFrame(draw);
+                    }
+                    video.onended = resolve;
+                    draw();
+                });
+
+                recorder.stop();
+                await stopped;
+
+                const outBlob = new Blob(chunks, { type: mimeType || 'video/webm' });
+                if (!outBlob.size || outBlob.size >= file.size) {
+                    return { blob: file, ext: obtenerExtension(file.name) };
+                }
+
+                const ext = (mimeType && mimeType.includes('mp4')) ? '.mp4' : '.webm';
+                return { blob: outBlob, ext };
+            } catch (err) {
+                console.warn('Video conservado sin cambios:', err);
+                return { blob: file, ext: obtenerExtension(file.name) };
+            } finally {
+                if (audioCtx) { try { await audioCtx.close(); } catch (e) {} }
+                video.pause();
+                video.src = '';
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function obtenerExtension(nombre) {
+            const idx = nombre.lastIndexOf('.');
+            return idx !== -1 ? nombre.slice(idx) : '';
+        }
+
+        function nombreUnico(baseSinExt, ext, usados) {
+            let candidato = baseSinExt + ext;
+            let n = 2;
+            while (usados.has(candidato.toLowerCase())) {
+                candidato = `${baseSinExt}_${n}${ext}`;
+                n++;
+            }
+            usados.add(candidato.toLowerCase());
+            return candidato;
+        }
+
+        function descargarBlob(blob, filename) {
+            const a = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        // ==========================================
+        // EJECUCIÓN PRINCIPAL DEL LOTE
+        // ==========================================
+        btnProcess.addEventListener('click', async () => {
+            if (isProcessing || items.length === 0) return;
+
+            isProcessing = true;
+            btnRedownload.style.display = 'none';
+            progressSection.style.display = 'block';
+            statsGrid.style.display = 'none';
+            renderList();
+
+            const format = document.getElementById('opt-format').value;
+            const maxWidth = parseInt(document.getElementById('opt-maxwidth').value, 10);
+            const quality = parseInt(qualityInput.value, 10) / 100;
+            const videoBitrate = parseInt(document.getElementById('opt-video-bitrate').value, 10);
+
+            const zip = new JSZip();
+            const nombresUsados = new Set();
+            let totalOrig = 0;
+            let totalFinal = 0;
+
+            for (let i = 0; i < items.length; i++) {
+                const it = items[i];
+                it.status = 'run';
+                it.statusText = it.type === 'vid' ? 'Comprimiendo video...' : 'Optimizando...';
+                renderList();
+
+                const basePct = Math.round((i / items.length) * 100);
+                progressFill.style.width = basePct + '%';
+                progressPct.textContent = basePct + '%';
+                progressText.textContent = `Procesando ${i + 1} de ${items.length}: ${it.file.name}`;
+
+                totalOrig += it.file.size;
+
+                try {
+                    let resultado;
+                    if (it.type === 'img') {
+                        resultado = await comprimirFoto(it.file, format, quality, maxWidth);
+                    } else {
+                        resultado = await comprimirVideo(it.file, videoBitrate, (vpct) => {
+                            progressText.textContent = `Video ${i + 1} de ${items.length} (${vpct}%): ${it.file.name}`;
+                        });
+                    }
+
+                    const baseName = it.file.name.replace(/\.[^/.]+$/, '');
+                    const finalName = nombreUnico(baseName, resultado.ext, nombresUsados);
+
+                    zip.file(finalName, resultado.blob);
+                    it.newSize = resultado.blob.size;
+                    totalFinal += resultado.blob.size;
+
+                    it.status = 'done';
+                    it.statusText = resultado.blob === it.file ? 'Original óptimo' : 'Optimizado';
+                } catch (err) {
+                    console.error(err);
+                    zip.file(it.file.name, it.file);
+                    it.newSize = it.file.size;
+                    totalFinal += it.file.size;
+                    it.status = 'err';
+                    it.statusText = 'Sin cambios';
+                }
+
+                renderList();
+            }
+
+            progressText.textContent = 'Armando archivo .ZIP compatible con Windows...';
+            progressFill.style.width = '98%';
+            progressPct.textContent = '98%';
+
+            // STORE empaqueta al instante (fotos/videos ya vienen comprimidos) y Windows lo abre sin demora
+            lastZipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+
+            let nombreLimpio = (zipNameInput.value || '').trim().replace(/[\\/:*?"<>|]/g, '_');
+            if (!nombreLimpio) {
+                setFechaDefault();
+                nombreLimpio = zipNameInput.value;
+            }
+            if (!nombreLimpio.toLowerCase().endsWith('.zip')) nombreLimpio += '.zip';
+            lastZipName = nombreLimpio;
+
+            descargarBlob(lastZipBlob, lastZipName);
+
+            // Resumen final
+            const ahorroPct = totalOrig > 0 ? Math.max(0, Math.round((1 - totalFinal / totalOrig) * 100)) : 0;
+            document.getElementById('stat-orig').textContent = formatBytes(totalOrig);
+            document.getElementById('stat-final').textContent = formatBytes(totalFinal);
+            document.getElementById('stat-saved').textContent = `${ahorroPct}% (${formatBytes(Math.max(0, totalOrig - totalFinal))})`;
+            statsGrid.style.display = 'grid';
+
+            progressFill.style.width = '100%';
+            progressPct.textContent = '100%';
+            progressText.textContent = `¡Listo! Se descargó ${lastZipName}`;
+
+            isProcessing = false;
+            btnRedownload.style.display = 'inline-flex';
+            renderList();
+            showToast(`<i class="fa-solid fa-check-circle"></i> ¡Lote listo! Ahorraste ${ahorroPct}% de peso.`, '#00ff66');
+        });
+
+        btnRedownload.addEventListener('click', () => {
+            if (lastZipBlob && lastZipName) {
+                descargarBlob(lastZipBlob, lastZipName);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compresor Pro | Computadoras Lei</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect x='2' y='7' width='16' height='11' rx='1.5' stroke='%2300F0FF' stroke-width='2'/%3E%3Cpath d='M6 18L4 23H16L14 18' stroke='%2300F0FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='21' y='5' width='8' height='18' rx='1.5' stroke='%2300F0FF' stroke-width='2'/%3E%3Cpath d='M24 8H26' stroke='%2300F0FF' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M24 11H26' stroke='%2300F0FF' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M7 12.5H13M10 9.5V15.5' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <style>
+        :root {
+            --fondo: #070A0F;
+            --fondo-sec: #0b0f17;
+            --tarjeta: #111622;
+            --cyan: #00F0FF;
+            --cyan-hover: #00c4d4;
+            --verde: #00ff66;
+            --rojo: #ff4a4a;
+            --amarillo: #facc15;
+            --gris: #94A3B8;
+            --borde: rgba(0, 240, 255, 0.16);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #101626 0%, var(--fondo) 65%);
+            color: #fff;
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* HEADER */
+        .topbar {
+            background: rgba(11, 15, 23, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .logo-svg {
+            width: 34px;
+            height: 34px;
+            filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6));
+        }
+
+        .badge-tool {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 980px;
+            margin: 34px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-mini {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .hero-mini h1 {
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .hero-mini p {
+            color: var(--gris);
+            font-size: 14px;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* TARJETAS */
+        .card {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--cyan);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ZONA DRAG & DROP */
+        .dropzone {
+            border: 2px dashed rgba(0, 240, 255, 0.35);
+            background: rgba(7, 10, 15, 0.65);
+            border-radius: 14px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--cyan);
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+        }
+
+        .dropzone i {
+            font-size: 42px;
+            color: var(--cyan);
+            margin-bottom: 12px;
+        }
+
+        .dropzone h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .dropzone p {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        .dropzone .pills-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .info-pill {
+            font-size: 11.5px;
+            color: var(--amarillo);
+            background: rgba(250, 204, 21, 0.08);
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .info-pill.cyan {
+            color: var(--cyan);
+            background: rgba(0, 240, 255, 0.07);
+            border-color: rgba(0, 240, 255, 0.25);
+        }
+
+        #file-input { display: none; }
+
+        /* BARRA PLEGABLE DE AJUSTES (OPCIONAL) */
+        .settings-accordion {
+            margin-top: 16px;
+            background: var(--fondo-sec);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .settings-toggle {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 13px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s;
+        }
+
+        .settings-toggle:hover {
+            background: rgba(0, 240, 255, 0.04);
+        }
+
+        .settings-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .settings-toggle-left strong {
+            font-size: 13px;
+            color: var(--cyan);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .settings-summary {
+            font-size: 12px;
+            color: var(--gris);
+        }
+
+        .settings-toggle .chevron {
+            color: var(--gris);
+            transition: transform 0.25s ease;
+        }
+
+        .settings-accordion.open .settings-toggle .chevron {
+            transform: rotate(180deg);
+            color: var(--cyan);
+        }
+
+        .settings-body {
+            display: none;
+            padding: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .settings-accordion.open .settings-body {
+            display: block;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--gris);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .field label span {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 9px;
+            background: var(--fondo);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.12);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--cyan);
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        /* BOTONES */
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: all 0.25s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-primary {
+            background: var(--cyan);
+            color: var(--fondo);
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.28);
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--cyan-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--verde);
+            color: #000;
+            box-shadow: 0 6px 20px rgba(0, 255, 102, 0.25);
+            display: none;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 74, 74, 0.1);
+            color: var(--rojo);
+            border: 1px solid rgba(255, 74, 74, 0.35);
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: rgba(255, 74, 74, 0.2);
+        }
+
+        /* PROGRESO Y ESTADÍSTICAS */
+        .progress-section {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--fondo-sec);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan), var(--verde));
+            transition: width 0.2s ease;
+        }
+
+        .stats-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .stat-box {
+            background: var(--fondo);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        .stat-box small {
+            display: block;
+            color: var(--gris);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .stat-box strong {
+            font-size: 17px;
+            color: #fff;
+        }
+
+        .stat-box.highlight strong {
+            color: var(--verde);
+        }
+
+        /* LISTA DE ARCHIVOS */
+        .file-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .file-count { font-size: 13px; color: var(--gris); }
+        .file-count b { color: var(--cyan); }
+
+        .file-list {
+            max-height: 360px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+
+        .file-list::-webkit-scrollbar { width: 6px; }
+        .file-list::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.25); border-radius: 10px; }
+
+        .file-row {
+            display: grid;
+            grid-template-columns: 38px 1fr auto auto;
+            align-items: center;
+            gap: 12px;
+            background: var(--fondo-sec);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .file-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(0, 240, 255, 0.08);
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .file-icon.vid {
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--amarillo);
+        }
+
+        .file-meta { min-width: 0; }
+
+        .file-name {
+            color: #fff;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-sizes {
+            font-size: 11.5px;
+            color: var(--gris);
+        }
+
+        .file-sizes .saved {
+            color: var(--verde);
+            font-weight: 600;
+        }
+
+        .status-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .status-wait { background: rgba(148, 163, 184, 0.12); color: var(--gris); }
+        .status-run  { background: rgba(0, 240, 255, 0.14); color: var(--cyan); }
+        .status-done { background: rgba(0, 255, 102, 0.14); color: var(--verde); }
+        .status-err  { background: rgba(255, 74, 74, 0.14); color: var(--rojo); }
+
+        .btn-remove {
+            background: transparent;
+            border: none;
+            color: var(--gris);
+            cursor: pointer;
+            font-size: 15px;
+            padding: 4px 6px;
+            transition: 0.2s;
+        }
+
+        .btn-remove:hover { color: var(--rojo); }
+
+        .empty-msg {
+            text-align: center;
+            color: var(--gris);
+            padding: 26px 10px;
+            font-size: 13.5px;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--tarjeta);
+            border: 1px solid var(--cyan);
+            color: #fff;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            display: none;
+            z-index: 9999;
+        }
+
+        @media (max-width: 640px) {
+            .card { padding: 18px; }
+            .file-row { grid-template-columns: 32px 1fr auto; }
+            .status-tag { grid-column: 2 / 4; justify-self: start; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <svg class="logo-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="7" width="16" height="11" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                <path d="M6 18L4 23H16L14 18" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="21" y="5" width="8" height="18" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                <path d="M24 8H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M24 11H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M7 12.5H13M10 9.5V15.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Computadoras Lei</span>
+        </div>
+        <span class="badge-tool"><i class="fa-solid fa-bolt"></i> Compresor Local Pro</span>
+    </header>
+
+    <main class="container">
+        <div class="hero-mini">
+            <h1>Optimizador Automático de Fotos y Videos</h1>
+            <p>Arrastrá tus archivos y bajales el peso de MB a KB manteniendo su formato y nitidez. 1 archivo baja directo; 2 o más bajan en .ZIP.</p>
+        </div>
+
+        <!-- CARGA Y ACCIÓN PRINCIPAL -->
+        <section class="card">
+            <div class="dropzone" id="dropzone">
+                <i class="fa-solid fa-photo-film"></i>
+                <h3>Arrastrá tus fotos o videos acá (o hacé clic para elegir)</h3>
+                <p>Mantiene automáticamente PNG, JPG, JPEG o WebP · Todo corre en tu PC sin subir nada a internet.</p>
+                <div class="pills-info">
+                    <span class="info-pill"><i class="fa-solid fa-layer-group"></i> Hasta 100 archivos</span>
+                    <span class="info-pill cyan"><i class="fa-solid fa-wand-magic-sparkles"></i> 1 archivo: descarga directa · 2+: .ZIP</span>
+                </div>
+                <input type="file" id="file-input" accept="image/*,video/*,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm" multiple>
+            </div>
+
+            <!-- AJUSTES OPCIONALES (PLEGADOS POR DEFECTO) -->
+            <div class="settings-accordion" id="settings-accordion">
+                <button type="button" class="settings-toggle" id="settings-toggle">
+                    <div class="settings-toggle-left">
+                        <strong><i class="fa-solid fa-sliders"></i> Cambiar formato / Ajustes</strong>
+                        <span class="settings-summary" id="settings-summary">Formato original · Máx. 1280 px · Calidad 80%</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+
+                <div class="settings-body">
+                    <div class="config-grid">
+                        <div class="field">
+                            <label>Formato de Fotos</label>
+                            <select id="opt-format">
+                                <option value="auto" selected>Mantener original (PNG / JPG / JPEG / WebP)</option>
+                                <option value="image/webp|.webp">Convertir todas a WebP (.webp)</option>
+                                <option value="image/jpeg|.jpg">Convertir todas a JPG (.jpg)</option>
+                                <option value="image/jpeg|.jpeg">Convertir todas a JPEG (.jpeg)</option>
+                                <option value="image/png|.png">Convertir todas a PNG (.png)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Resolución Máx. (Ancho)</label>
+                            <select id="opt-maxwidth">
+                                <option value="1280" selected>1280 px (Ideal Catálogo / Chat)</option>
+                                <option value="1600">1600 px (Alta nitidez)</option>
+                                <option value="1920">1920 px (Full HD)</option>
+                                <option value="0">Mantener tamaño original</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Calidad de Fotos <span id="lbl-quality">80%</span></label>
+                            <input type="range" id="opt-quality" min="45" max="95" value="80">
+                        </div>
+
+                        <div class="field">
+                            <label>Compresión de Videos</label>
+                            <select id="opt-video-bitrate">
+                                <option value="1500000" selected>Equilibrada (720p · ~1.5 Mbps)</option>
+                                <option value="2500000">Alta (1080p · ~2.5 Mbps)</option>
+                                <option value="850000">Ultra liviana (720p · ~850 Kbps)</option>
+                            </select>
+                        </div>
+
+                        <div class="field" style="grid-column: 1 / -1;">
+                            <label>Nombre del .ZIP (cuando subís 2 o más archivos)</label>
+                            <input type="text" id="opt-zipname" placeholder="ComputadorasLei_2026-12-05">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions-bar">
+                <button class="btn btn-primary" id="btn-process" disabled>
+                    <i class="fa-solid fa-compress"></i> Comprimir y Descargar
+                </button>
+                <button class="btn btn-success" id="btn-redownload">
+                    <i class="fa-solid fa-download"></i> Descargar otra vez
+                </button>
+                <button class="btn btn-ghost" id="btn-clear" disabled>
+                    <i class="fa-solid fa-trash-can"></i> Limpiar
+                </button>
+            </div>
+
+            <!-- PROGRESO -->
+            <div class="progress-section" id="progress-section">
+                <div class="progress-header">
+                    <span id="progress-text">Preparando...</span>
+                    <strong id="progress-pct" style="color: var(--cyan);">0%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-box">
+                        <small>Peso Original</small>
+                        <strong id="stat-orig">0 MB</strong>
+                    </div>
+                    <div class="stat-box">
+                        <small>Peso Final</small>
+                        <strong id="stat-final">0 KB</strong>
+                    </div>
+                    <div class="stat-box highlight">
+                        <small>Espacio Ahorrado</small>
+                        <strong id="stat-saved">0%</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLA DE ARCHIVOS -->
+        <section class="card">
+            <div class="file-list-header">
+                <div class="card-title" style="margin-bottom: 0;"><i class="fa-solid fa-list-check"></i> Archivos cargados</div>
+                <div class="file-count">Total: <b id="count-files">0</b> / 100</div>
+            </div>
+            <div class="file-list" id="file-list">
+                <div class="empty-msg">Todavía no agregaste archivos.</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const MAX_FILES = 100;
+        const EXT_IMG = /\.(jpe?g|jfif|png|webp|bmp|gif|avif)$/i;
+        const EXT_VID = /\.(mp4|mov|webm|m4v|mkv)$/i;
+
+        let items = [];
+        let lastDownloadBlob = null;
+        let lastDownloadName = '';
+        let isProcessing = false;
+
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-input');
+        const fileListEl = document.getElementById('file-list');
+        const countEl = document.getElementById('count-files');
+        const btnProcess = document.getElementById('btn-process');
+        const btnRedownload = document.getElementById('btn-redownload');
+        const btnClear = document.getElementById('btn-clear');
+
+        const accordion = document.getElementById('settings-accordion');
+        const settingsToggle = document.getElementById('settings-toggle');
+        const settingsSummary = document.getElementById('settings-summary');
+        const formatInput = document.getElementById('opt-format');
+        const maxWidthInput = document.getElementById('opt-maxwidth');
+        const qualityInput = document.getElementById('opt-quality');
+        const qualityLabel = document.getElementById('lbl-quality');
+        const zipNameInput = document.getElementById('opt-zipname');
+
+        const progressSection = document.getElementById('progress-section');
+        const progressText = document.getElementById('progress-text');
+        const progressPct = document.getElementById('progress-pct');
+        const progressFill = document.getElementById('progress-fill');
+        const statsGrid = document.getElementById('stats-grid');
+
+        function obtenerFechaHoy() {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+            const dd = String(hoy.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function setFechaDefault() {
+            zipNameInput.value = `ComputadorasLei_${obtenerFechaHoy()}`;
+        }
+        setFechaDefault();
+
+        // Acordeón de ajustes opcionales
+        settingsToggle.addEventListener('click', () => {
+            accordion.classList.toggle('open');
+        });
+
+        function actualizarResumenAjustes() {
+            const fmtMap = {
+                'auto': 'Formato original',
+                'image/webp|.webp': 'Todo a WebP',
+                'image/jpeg|.jpg': 'Todo a JPG',
+                'image/jpeg|.jpeg': 'Todo a JPEG',
+                'image/png|.png': 'Todo a PNG'
+            };
+            const fmtTxt = fmtMap[formatInput.value] || 'Formato original';
+            const resTxt = maxWidthInput.value === '0' ? 'Tamaño original' : `Máx. ${maxWidthInput.value} px`;
+            settingsSummary.textContent = `${fmtTxt} · ${resTxt} · Calidad ${qualityInput.value}%`;
+        }
+
+        formatInput.addEventListener('change', actualizarResumenAjustes);
+        maxWidthInput.addEventListener('change', actualizarResumenAjustes);
+        qualityInput.addEventListener('input', () => {
+            qualityLabel.textContent = qualityInput.value + '%';
+            actualizarResumenAjustes();
+        });
+        actualizarResumenAjustes();
+
+        function showToast(msg, color = '#00F0FF') {
+            const toast = document.getElementById('toast');
+            toast.style.borderColor = color;
+            toast.innerHTML = msg;
+            toast.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3800);
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes === 0) return '0 KB';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function obtenerExtension(nombre) {
+            const idx = nombre.lastIndexOf('.');
+            return idx !== -1 ? nombre.slice(idx) : '';
+        }
+
+        function detectarTipo(file) {
+            if (file.type.startsWith('image/') || EXT_IMG.test(file.name)) return 'img';
+            if (file.type.startsWith('video/') || EXT_VID.test(file.name)) return 'vid';
+            return null;
+        }
+
+        // Eventos Drag & Drop + Clic
+        dropzone.addEventListener('click', () => { if (!isProcessing) fileInput.click(); });
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (!isProcessing) agregarArchivos(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => {
+            agregarArchivos(e.target.files);
+            fileInput.value = '';
+        });
+
+        function agregarArchivos(fileList) {
+            const nuevos = Array.from(fileList).filter(f => detectarTipo(f) !== null);
+            if (nuevos.length === 0) {
+                showToast('<i class="fa-solid fa-triangle-exclamation"></i> Solo se aceptan imágenes (PNG, JPG, JPEG, WebP) o videos.', '#ff4a4a');
+                return;
+            }
+
+            const disponibles = MAX_FILES - items.length;
+            if (disponibles <= 0) {
+                showToast('<i class="fa-solid fa-hand"></i> Ya llegaste al límite de 100 archivos.', '#facc15');
+                return;
+            }
+
+            const agregados = nuevos.slice(0, disponibles);
+            if (nuevos.length > disponibles) {
+                showToast(`<i class="fa-solid fa-circle-info"></i> Se agregaron ${disponibles} archivos (límite máximo: 100).`, '#facc15');
+            }
+
+            agregados.forEach(file => {
+                items.push({
+                    id: Math.random().toString(36).slice(2, 10),
+                    file,
+                    type: detectarTipo(file),
+                    status: 'wait',
+                    statusText: 'En espera',
+                    newSize: null,
+                    outExt: ''
+                });
+            });
+
+            btnRedownload.style.display = 'none';
+            renderList();
+        }
+
+        window.quitarArchivo = function(id) {
+            if (isProcessing) return;
+            items = items.filter(it => it.id !== id);
+            renderList();
+        };
+
+        btnClear.addEventListener('click', () => {
+            if (isProcessing) return;
+            items = [];
+            lastDownloadBlob = null;
+            lastDownloadName = '';
+            btnRedownload.style.display = 'none';
+            progressSection.style.display = 'none';
+            statsGrid.style.display = 'none';
+            renderList();
+        });
+
+        function actualizarTextoBotonPrincipal() {
+            if (items.length === 0) {
+                btnProcess.innerHTML = '<i class="fa-solid fa-compress"></i> Comprimir y Descargar';
+            } else if (items.length === 1) {
+                btnProcess.innerHTML = '<i class="fa-solid fa-compress"></i> Comprimir y Descargar Archivo';
+            } else {
+                btnProcess.innerHTML = `<i class="fa-solid fa-file-zipper"></i> Comprimir y Descargar .ZIP (${items.length} archivos)`;
+            }
+        }
+
+        function renderList() {
+            countEl.textContent = items.length;
+            btnProcess.disabled = items.length === 0 || isProcessing;
+            btnClear.disabled = items.length === 0 || isProcessing;
+            actualizarTextoBotonPrincipal();
+
+            if (items.length === 0) {
+                fileListEl.innerHTML = '<div class="empty-msg">Todavía no agregaste archivos.</div>';
+                return;
+            }
+
+            fileListEl.innerHTML = items.map(it => {
+                const iconClass = it.type === 'vid' ? 'fa-film' : 'fa-image';
+                const boxClass = it.type === 'vid' ? 'file-icon vid' : 'file-icon';
+                const statusClass =
+                    it.status === 'done' ? 'status-done' :
+                    it.status === 'run'  ? 'status-run'  :
+                    it.status === 'err'  ? 'status-err'  : 'status-wait';
+
+                let sizeHtml = formatBytes(it.file.size);
+                if (it.newSize !== null) {
+                    const ahorro = Math.max(0, Math.round((1 - it.newSize / it.file.size) * 100));
+                    const extBadge = it.outExt ? ` · ${it.outExt.replace('.', '').toUpperCase()}` : '';
+                    sizeHtml += ` ➔ <b>${formatBytes(it.newSize)}</b> <span class="saved">(-${ahorro}%${extBadge})</span>`;
+                }
+
+                return `
+                    <div class="file-row">
+                        <div class="${boxClass}"><i class="fa-solid ${iconClass}"></i></div>
+                        <div class="file-meta">
+                            <div class="file-name" title="${it.file.name}">${it.file.name}</div>
+                            <div class="file-sizes">${sizeHtml}</div>
+                        </div>
+                        <span class="status-tag ${statusClass}">${it.statusText}</span>
+                        <button class="btn-remove" onclick="quitarArchivo('${it.id}')" title="Quitar" ${isProcessing ? 'disabled' : ''}>
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // MOTOR 1: COMPRESOR DE FOTOS (MANTIENE FORMATO + OPTIMIZA PNG)
+        // ==========================================
+        const imgCanvas = document.createElement('canvas');
+        const imgCtx = imgCanvas.getContext('2d', { willReadFrequently: true });
+
+        function resolverFormatoFoto(file, seleccion) {
+            if (seleccion !== 'auto') {
+                const [mime, ext] = seleccion.split('|');
+                return { mime, ext, forced: true };
+            }
+            const extOrig = obtenerExtension(file.name).toLowerCase();
+            if (extOrig === '.png' || file.type === 'image/png') return { mime: 'image/png', ext: '.png', forced: false };
+            if (extOrig === '.webp' || file.type === 'image/webp') return { mime: 'image/webp', ext: '.webp', forced: false };
+            if (extOrig === '.jpeg') return { mime: 'image/jpeg', ext: '.jpeg', forced: false };
+            if (extOrig === '.jpg') return { mime: 'image/jpeg', ext: '.jpg', forced: false };
+            return { mime: 'image/jpeg', ext: '.jpg', forced: false };
+        }
+
+        function canvasABlob(canvas, mime, quality) {
+            return new Promise(res => canvas.toBlob(res, mime, quality));
+        }
+
+        async function comprimirFoto(file, formatoSeleccionado, quality, maxWidth) {
+            const { mime, ext, forced } = resolverFormatoFoto(file, formatoSeleccionado);
+            const url = URL.createObjectURL(file);
+
+            try {
+                const img = await new Promise((resolve, reject) => {
+                    const el = new Image();
+                    el.onload = () => resolve(el);
+                    el.onerror = reject;
+                    el.src = url;
+                });
+
+                let w = img.naturalWidth;
+                let h = img.naturalHeight;
+                if (maxWidth > 0 && w > maxWidth) {
+                    h = Math.round((h * maxWidth) / w);
+                    w = maxWidth;
+                }
+
+                imgCanvas.width = w;
+                imgCanvas.height = h;
+                imgCtx.clearRect(0, 0, w, h);
+
+                if (mime === 'image/jpeg') {
+                    imgCtx.fillStyle = '#070A0F';
+                    imgCtx.fillRect(0, 0, w, h);
+                }
+
+                imgCtx.drawImage(img, 0, 0, w, h);
+
+                let blob = await canvasABlob(imgCanvas, mime, quality);
+
+                // Optimización extra para PNG: reduce peso de MB a KB manteniendo transparencia y .png
+                if (mime === 'image/png' && blob && (blob.size > 380 * 1024 || (!forced && blob.size >= file.size * 0.85))) {
+                    const imgData = imgCtx.getImageData(0, 0, w, h);
+                    const data = imgData.data;
+                    const paso = quality >= 0.8 ? 8 : 12;
+                    for (let i = 0; i < data.length; i += 4) {
+                        data[i]     = Math.min(255, Math.round(data[i] / paso) * paso);
+                        data[i + 1] = Math.min(255, Math.round(data[i + 1] / paso) * paso);
+                        data[i + 2] = Math.min(255, Math.round(data[i + 2] / paso) * paso);
+                        // Canal alfa intacto para preservar transparencias
+                    }
+                    imgCtx.putImageData(imgData, 0, 0);
+                    const pngOpt = await canvasABlob(imgCanvas, 'image/png');
+                    if (pngOpt && pngOpt.size < blob.size) {
+                        blob = pngOpt;
+                    }
+                }
+
+                // Si mantenía formato original y el nuevo quedó igual o más pesado, conserva el original
+                if (!forced && (!blob || blob.size >= file.size)) {
+                    return { blob: file, ext: obtenerExtension(file.name) || ext, keptOriginal: true };
+                }
+
+                return { blob: blob || file, ext, keptOriginal: false };
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        // ==========================================
+        // MOTOR 2: COMPRESOR DE VIDEOS (LOCAL)
+        // ==========================================
+        async function comprimirVideo(file, targetBitrate, onSubProgress) {
+            if (typeof MediaRecorder === 'undefined') {
+                return { blob: file, ext: obtenerExtension(file.name) || '.mp4', keptOriginal: true };
+            }
+
+            const url = URL.createObjectURL(file);
+            const video = document.createElement('video');
+            video.playsInline = true;
+            video.preload = 'auto';
+            video.src = url;
+
+            let audioCtx = null;
+
+            try {
+                await new Promise((res, rej) => {
+                    video.onloadedmetadata = res;
+                    video.onerror = rej;
+                });
+
+                const maxW = targetBitrate >= 2000000 ? 1280 : 960;
+                const scale = Math.min(1, maxW / (video.videoWidth || 1280));
+                const w = Math.max(2, Math.round((video.videoWidth * scale) / 2) * 2);
+                const h = Math.max(2, Math.round((video.videoHeight * scale) / 2) * 2);
+
+                const vCanvas = document.createElement('canvas');
+                vCanvas.width = w;
+                vCanvas.height = h;
+                const vCtx = vCanvas.getContext('2d');
+
+                const canvasStream = vCanvas.captureStream(30);
+                const combinedTracks = [...canvasStream.getVideoTracks()];
+
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioCtx();
+                    const src = audioCtx.createMediaElementSource(video);
+                    const dest = audioCtx.createMediaStreamDestination();
+                    src.connect(dest);
+                    dest.stream.getAudioTracks().forEach(t => combinedTracks.push(t));
+                } catch (e) {
+                    video.muted = true;
+                }
+
+                const finalStream = new MediaStream(combinedTracks);
+                const mimeCandidates = [
+                    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+                    'video/mp4',
+                    'video/webm;codecs=vp9,opus',
+                    'video/webm;codecs=vp8,opus',
+                    'video/webm'
+                ];
+                const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                const recorder = new MediaRecorder(finalStream, {
+                    ...(mimeType ? { mimeType } : {}),
+                    videoBitsPerSecond: targetBitrate
+                });
+
+                const chunks = [];
+                recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+                const stopped = new Promise(res => { recorder.onstop = res; });
+
+                recorder.start(250);
+                await video.play();
+
+                await new Promise((resolve) => {
+                    function draw() {
+                        if (video.ended || video.paused) return;
+                        vCtx.drawImage(video, 0, 0, w, h);
+                        if (video.duration && onSubProgress) {
+                            const pct = Math.min(99, Math.round((video.currentTime / video.duration) * 100));
+                            onSubProgress(pct);
+                        }
+                        requestAnimationFrame(draw);
+                    }
+                    video.onended = resolve;
+                    draw();
+                });
+
+                recorder.stop();
+                await stopped;
+
+                const outBlob = new Blob(chunks, { type: mimeType || 'video/webm' });
+                if (!outBlob.size || outBlob.size >= file.size) {
+                    return { blob: file, ext: obtenerExtension(file.name) || '.mp4', keptOriginal: true };
+                }
+
+                const ext = (mimeType && mimeType.includes('mp4')) ? '.mp4' : '.webm';
+                return { blob: outBlob, ext, keptOriginal: false };
+            } catch (err) {
+                console.warn('Video conservado sin cambios:', err);
+                return { blob: file, ext: obtenerExtension(file.name) || '.mp4', keptOriginal: true };
+            } finally {
+                if (audioCtx) { try { await audioCtx.close(); } catch (e) {} }
+                video.pause();
+                video.src = '';
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function nombreUnico(baseSinExt, ext, usados) {
+            let candidato = baseSinExt + ext;
+            let n = 2;
+            while (usados.has(candidato.toLowerCase())) {
+                candidato = `${baseSinExt}_${n}${ext}`;
+                n++;
+            }
+            usados.add(candidato.toLowerCase());
+            return candidato;
+        }
+
+        function descargarBlob(blob, filename) {
+            const a = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        // ==========================================
+        // EJECUCIÓN DEL LOTE (1 ARCHIVO DIRECTO / 2+ EN ZIP)
+        // ==========================================
+        btnProcess.addEventListener('click', async () => {
+            if (isProcessing || items.length === 0) return;
+
+            isProcessing = true;
+            btnRedownload.style.display = 'none';
+            progressSection.style.display = 'block';
+            statsGrid.style.display = 'none';
+            renderList();
+
+            const formatoSel = formatInput.value;
+            const maxWidth = parseInt(maxWidthInput.value, 10);
+            const quality = parseInt(qualityInput.value, 10) / 100;
+            const videoBitrate = parseInt(document.getElementById('opt-video-bitrate').value, 10);
+
+            const esIndividual = items.length === 1;
+            const zip = esIndividual ? null : new JSZip();
+            const nombresUsados = new Set();
+
+            let totalOrig = 0;
+            let totalFinal = 0;
+            let resultadoUnico = null;
+
+            for (let i = 0; i < items.length; i++) {
+                const it = items[i];
+                it.status = 'run';
+                it.statusText = it.type === 'vid' ? 'Comprimiendo video...' : 'Optimizando...';
+                renderList();
+
+                const basePct = Math.round((i / items.length) * 100);
+                progressFill.style.width = basePct + '%';
+                progressPct.textContent = basePct + '%';
+                progressText.textContent = `Procesando ${i + 1} de ${items.length}: ${it.file.name}`;
+
+                totalOrig += it.file.size;
+
+                try {
+                    let resultado;
+                    if (it.type === 'img') {
+                        resultado = await comprimirFoto(it.file, formatoSel, quality, maxWidth);
+                    } else {
+                        resultado = await comprimirVideo(it.file, videoBitrate, (vpct) => {
+                            progressText.textContent = `Video ${i + 1} de ${items.length} (${vpct}%): ${it.file.name}`;
+                        });
+                    }
+
+                    const baseName = it.file.name.replace(/\.[^/.]+$/, '');
+                    it.newSize = resultado.blob.size;
+                    it.outExt = resultado.ext;
+                    totalFinal += resultado.blob.size;
+
+                    if (esIndividual) {
+                        const fecha = obtenerFechaHoy();
+                        resultadoUnico = {
+                            blob: resultado.blob,
+                            filename: `${baseName}_${fecha}${resultado.ext}`
+                        };
+                    } else {
+                        const finalName = nombreUnico(baseName, resultado.ext, nombresUsados);
+                        zip.file(finalName, resultado.blob);
+                    }
+
+                    it.status = 'done';
+                    it.statusText = resultado.keptOriginal ? 'Original óptimo' : 'Optimizado';
+                } catch (err) {
+                    console.error(err);
+                    const extOrig = obtenerExtension(it.file.name);
+                    const baseName = it.file.name.replace(/\.[^/.]+$/, '');
+                    it.newSize = it.file.size;
+                    it.outExt = extOrig;
+                    totalFinal += it.file.size;
+
+                    if (esIndividual) {
+                        resultadoUnico = {
+                            blob: it.file,
+                            filename: `${baseName}_${obtenerFechaHoy()}${extOrig}`
+                        };
+                    } else {
+                        zip.file(it.file.name, it.file);
+                    }
+
+                    it.status = 'err';
+                    it.statusText = 'Sin cambios';
+                }
+
+                renderList();
+            }
+
+            if (esIndividual && resultadoUnico) {
+                lastDownloadBlob = resultadoUnico.blob;
+                lastDownloadName = resultadoUnico.filename;
+                btnRedownload.innerHTML = '<i class="fa-solid fa-download"></i> Descargar archivo otra vez';
+            } else {
+                progressText.textContent = 'Armando archivo .ZIP compatible con Windows...';
+                progressFill.style.width = '98%';
+                progressPct.textContent = '98%';
+
+                lastDownloadBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+
+                let nombreLimpio = (zipNameInput.value || '').trim().replace(/[\\/:*?"<>|]/g, '_');
+                if (!nombreLimpio) {
+                    setFechaDefault();
+                    nombreLimpio = zipNameInput.value;
+                }
+                if (!nombreLimpio.toLowerCase().endsWith('.zip')) nombreLimpio += '.zip';
+                lastDownloadName = nombreLimpio;
+                btnRedownload.innerHTML = '<i class="fa-solid fa-file-zipper"></i> Descargar .ZIP otra vez';
+            }
+
+            descargarBlob(lastDownloadBlob, lastDownloadName);
+
+            const ahorroPct = totalOrig > 0 ? Math.max(0, Math.round((1 - totalFinal / totalOrig) * 100)) : 0;
+            document.getElementById('stat-orig').textContent = formatBytes(totalOrig);
+            document.getElementById('stat-final').textContent = formatBytes(totalFinal);
+            document.getElementById('stat-saved').textContent = `${ahorroPct}% (${formatBytes(Math.max(0, totalOrig - totalFinal))})`;
+            statsGrid.style.display = 'grid';
+
+            progressFill.style.width = '100%';
+            progressPct.textContent = '100%';
+            progressText.textContent = `¡Listo! Se descargó ${lastDownloadName}`;
+
+            isProcessing = false;
+            btnRedownload.style.display = 'inline-flex';
+            renderList();
+            showToast(`<i class="fa-solid fa-check-circle"></i> ¡Listo! Ahorraste ${ahorroPct}% de peso.`, '#00ff66');
+        });
+
+        btnRedownload.addEventListener('click', () => {
+            if (lastDownloadBlob && lastDownloadName) {
+                descargarBlob(lastDownloadBlob, lastDownloadName);
+            }
+        });
+    </script>
+</body>
+</html>
