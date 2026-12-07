@@ -440,7 +440,19 @@ async function cargarMemoriasDinamicas() {
         if (error) throw error;
 
         memoriasPublicas = data || [];
-        renderizarMemoriasPublicas('TODOS'); // Dibuja todo al principio
+        const paramsUrl = new URLSearchParams(window.location.search);
+        const tipoUrl = (paramsUrl.get('tipo') || '').toLowerCase();
+        const selectMem = document.getElementById('filtro-memorias-publico');
+
+        if (tipoUrl === 'ram') {
+            if (selectMem) selectMem.value = 'Memoria RAM';
+            renderizarMemoriasPublicas('Memoria RAM');
+        } else if (tipoUrl === 'ssd' || tipoUrl === 'discos') {
+            if (selectMem) selectMem.value = 'Disco SSD / Almacenamiento';
+            renderizarMemoriasPublicas('Disco SSD / Almacenamiento');
+        } else {
+            renderizarMemoriasPublicas('TODOS');
+        }
     } catch (err) {
         console.error("Error al traer memorias:", err);
         grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: #ff4a4a; padding: 40px;">Hubo un error al cargar el stock.</div>';
@@ -646,98 +658,133 @@ function filtrarAccesoriosPublicos() {
 }
 
 // =========================================================================
-// E) CARGAR TRABAJOS EN EL INDEX (CON LÓGICA DE PORTADA AUTOMÁTICA)
+// E) CARGAR TRABAJOS EN EL TALLER (Y EN #grid-videos SI EXISTE)
 // =========================================================================
+let categoriaTallerActiva = 'TODOS';
+
 async function cargarVideosDinamicos() {
-    const grid = document.getElementById('grid-videos');
-    if (!grid) return; 
+    const gridIndex = document.getElementById('grid-videos');
+    const gridTaller = document.getElementById('grid-taller');
+    if (!gridIndex && !gridTaller) return;
 
     try {
         const { data, error } = await db.from('videos').select('*').eq('estado_registro', 'activo').order('id', { ascending: false });
         if (error) throw error;
         trabajosPublicos = data || [];
 
-        if (trabajosPublicos.length === 0) {
-            grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: #a0aec0; padding: 40px; font-size: 18px;">Próximamente nuevos trabajos.</div>';
-            return;
+        if (gridIndex) {
+            renderizarTarjetasTrabajos(gridIndex, trabajosPublicos, 'Próximamente nuevos trabajos.');
         }
 
-        grid.innerHTML = ''; 
-
-        trabajosPublicos.forEach((item, index) => {
-            const videosArray = item.url_video ? item.url_video.split(',').map(v => v.trim()).filter(v => v !== '') : [];
-            const imagenesArray = item.imagenes ? item.imagenes.split(',').map(i => i.trim()).filter(i => i !== '') : [];
-            
-            const totalContenido = videosArray.length + imagenesArray.length;
-            
-            let fondoVideo = '';
-            let videoId = null;
-            let esMp4 = false;
-            let primerVideoUrl = videosArray.length > 0 ? videosArray[0] : '';
-            
-            if (primerVideoUrl !== '') {
-                esMp4 = primerVideoUrl.includes('.mp4') || primerVideoUrl.includes('supabase.co');
-                if (!esMp4) {
-                    try {
-                        const urlObj = new URL(primerVideoUrl);
-                        if (urlObj.hostname.includes('youtube.com') || urlObj.hostname.includes('youtu.be')) {
-                            if (urlObj.searchParams.has('v')) videoId = urlObj.searchParams.get('v');
-                            else if (urlObj.pathname.includes('/shorts/')) videoId = urlObj.pathname.split('/shorts/')[1];
-                            else if (urlObj.pathname.includes('/embed/')) videoId = urlObj.pathname.split('/embed/')[1];
-                            else if (urlObj.hostname === 'youtu.be') videoId = urlObj.pathname.substring(1);
-                            if (videoId) videoId = videoId.split('?')[0].split('&')[0].split('/')[0];
-                        }
-                    } catch(e) {}
-                }
-                
-                if (esMp4) {
-                    fondoVideo = `<video src="${primerVideoUrl}" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; pointer-events: none;"></video>`;
-                } else if (videoId) {
-                    fondoVideo = `<img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">`;
-                } else if (primerVideoUrl.includes('instagram.com')) {
-                    fondoVideo = `<div style="width:100%; height:100%; background: radial-gradient(circle, #1e293b 0%, #0b0f17 100%); display:flex; align-items:center; justify-content:center; position: absolute; top: 0; left: 0;"><i class="fa-brands fa-instagram" style="font-size: 60px; color: #E1306C; opacity: 0.9;"></i></div>`;
-                } else {
-                    fondoVideo = `<div style="width:100%; height:100%; background: #1e293b; display:flex; align-items:center; justify-content:center; position: absolute; top: 0; left: 0;"><i class="fa-solid fa-link" style="font-size: 50px; color: rgba(255, 255, 255, 0.1);"></i></div>`;
-                }
-            } else if (imagenesArray.length > 0) {
-                fondoVideo = `<img src="${imagenesArray[0]}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">`;
-            }
-
-            let txtBadge = '';
-            if (videosArray.length > 0 && imagenesArray.length > 0) txtBadge = `<i class="fa-solid fa-layer-group"></i> ${totalContenido} ítems`;
-            else if (videosArray.length > 1) txtBadge = `<i class="fa-solid fa-video"></i> ${videosArray.length} videos`;
-            else if (imagenesArray.length > 0) txtBadge = `<i class="fa-solid fa-images"></i> ${imagenesArray.length} fotos`;
-
-            let badgeHTML = txtBadge !== '' ? `<div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #00F0FF; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; z-index: 2;">${txtBadge}</div>` : '';
-            
-            let esModal = (esMp4 || videoId || imagenesArray.length > 0);
-            let accionClick = esModal ? `onclick="openMixedGallery(${item.id})"` : `onclick="window.open('${primerVideoUrl}', '_blank')"`;
-            
-            let txtBoton = totalContenido > 1 ? 'Ver Galería' : (esModal && videosArray.length > 0 ? 'Ver Video' : 'Abrir Enlace');
-            let iconBoton = totalContenido > 1 ? 'fa-images' : (esModal && videosArray.length > 0 ? 'fa-play' : 'fa-arrow-up-right-from-square');
-
-            const card = `
-                <div class="video-card reveal active" style="animation-delay: ${index * 0.1}s;">
-                    <div class="video-wrapper" ${accionClick} style="position: relative; cursor: pointer;">
-                        ${fondoVideo}
-                        ${badgeHTML}
-                        <div class="img-overlay">
-                            <i class="fa-solid ${iconBoton}"></i>
-                            <span>${txtBoton}</span>
-                        </div>
-                    </div>
-                    <div class="video-info">
-                        <h4>${item.titulo}</h4>
-                        <p>${item.descripcion}</p>
-                    </div>
-                </div>
-            `;
-            grid.innerHTML += card;
-        });
-
+        if (gridTaller) {
+            renderizarTaller(categoriaTallerActiva);
+        }
     } catch (err) {
         console.error("Error al traer videos:", err);
     }
+}
+
+function filtrarTaller(categoria, btnEl) {
+    categoriaTallerActiva = categoria;
+    document.querySelectorAll('.taller-filtro-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderizarTaller(categoria);
+}
+
+function renderizarTaller(categoria) {
+    const gridTaller = document.getElementById('grid-taller');
+    if (!gridTaller) return;
+
+    const filtrados = trabajosPublicos.filter(item => {
+        if (categoria === 'TODOS') return true;
+        return (item.categoria || '').trim() === categoria;
+    });
+
+    renderizarTarjetasTrabajos(gridTaller, filtrados, 'No hay trabajos cargados en esta categoría por el momento.');
+}
+
+function renderizarTarjetasTrabajos(grid, lista, mensajeVacio) {
+    if (!lista || lista.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: #a0aec0; padding: 40px; font-size: 18px;">${mensajeVacio}</div>`;
+        return;
+    }
+
+    grid.innerHTML = '';
+
+    lista.forEach((item, index) => {
+        const videosArray = item.url_video ? item.url_video.split(',').map(v => v.trim()).filter(v => v !== '') : [];
+        const imagenesArray = item.imagenes ? item.imagenes.split(',').map(i => i.trim()).filter(i => i !== '') : [];
+
+        const totalContenido = videosArray.length + imagenesArray.length;
+
+        let fondoVideo = '';
+        let videoId = null;
+        let esMp4 = false;
+        let primerVideoUrl = videosArray.length > 0 ? videosArray[0] : '';
+
+        if (primerVideoUrl !== '') {
+            esMp4 = primerVideoUrl.includes('.mp4') || primerVideoUrl.includes('supabase.co');
+            if (!esMp4) {
+                try {
+                    const urlObj = new URL(primerVideoUrl);
+                    if (urlObj.hostname.includes('youtube.com') || urlObj.hostname.includes('youtu.be')) {
+                        if (urlObj.searchParams.has('v')) videoId = urlObj.searchParams.get('v');
+                        else if (urlObj.pathname.includes('/shorts/')) videoId = urlObj.pathname.split('/shorts/')[1];
+                        else if (urlObj.pathname.includes('/embed/')) videoId = urlObj.pathname.split('/embed/')[1];
+                        else if (urlObj.hostname === 'youtu.be') videoId = urlObj.pathname.substring(1);
+                        if (videoId) videoId = videoId.split('?')[0].split('&')[0].split('/')[0];
+                    }
+                } catch(e) {}
+            }
+
+            if (esMp4) {
+                fondoVideo = `<video src="${primerVideoUrl}" autoplay loop muted playsinline style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; pointer-events: none;"></video>`;
+            } else if (videoId) {
+                fondoVideo = `<img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">`;
+            } else if (primerVideoUrl.includes('instagram.com')) {
+                fondoVideo = `<div style="width:100%; height:100%; background: radial-gradient(circle, #1e293b 0%, #0b0f17 100%); display:flex; align-items:center; justify-content:center; position: absolute; top: 0; left: 0;"><i class="fa-brands fa-instagram" style="font-size: 60px; color: #E1306C; opacity: 0.9;"></i></div>`;
+            } else {
+                fondoVideo = `<div style="width:100%; height:100%; background: #1e293b; display:flex; align-items:center; justify-content:center; position: absolute; top: 0; left: 0;"><i class="fa-solid fa-link" style="font-size: 50px; color: rgba(255, 255, 255, 0.1);"></i></div>`;
+            }
+        } else if (imagenesArray.length > 0) {
+            fondoVideo = `<img src="${imagenesArray[0]}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">`;
+        }
+
+        let txtBadge = '';
+        if (videosArray.length > 0 && imagenesArray.length > 0) txtBadge = `<i class="fa-solid fa-layer-group"></i> ${totalContenido} ítems`;
+        else if (videosArray.length > 1) txtBadge = `<i class="fa-solid fa-video"></i> ${videosArray.length} videos`;
+        else if (imagenesArray.length > 0) txtBadge = `<i class="fa-solid fa-images"></i> ${imagenesArray.length} fotos`;
+
+        let badgeHTML = txtBadge !== '' ? `<div style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7); color: #00F0FF; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; z-index: 2;">${txtBadge}</div>` : '';
+
+        let esModal = (esMp4 || videoId || imagenesArray.length > 0);
+        let accionClick = esModal ? `onclick="openMixedGallery(${item.id})"` : `onclick="window.open('${primerVideoUrl}', '_blank')"`;
+
+        let txtBoton = totalContenido > 1 ? 'Ver Galería' : (esModal && videosArray.length > 0 ? 'Ver Video' : 'Abrir Enlace');
+        let iconBoton = totalContenido > 1 ? 'fa-images' : (esModal && videosArray.length > 0 ? 'fa-play' : 'fa-arrow-up-right-from-square');
+        let categoriaBadge = (item.categoria && item.categoria.trim() !== '')
+            ? `<span style="display: inline-block; font-size: 11px; font-weight: 700; color: #00F0FF; background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.2); padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">${item.categoria}</span>`
+            : '';
+
+        const card = `
+            <div class="video-card reveal active" style="animation-delay: ${index * 0.1}s;">
+                <div class="video-wrapper" ${accionClick} style="position: relative; cursor: pointer;">
+                    ${fondoVideo}
+                    ${badgeHTML}
+                    <div class="img-overlay">
+                        <i class="fa-solid ${iconBoton}"></i>
+                        <span>${txtBoton}</span>
+                    </div>
+                </div>
+                <div class="video-info">
+                    ${categoriaBadge}
+                    <h4>${item.titulo}</h4>
+                    <p>${item.descripcion}</p>
+                </div>
+            </div>
+        `;
+        grid.innerHTML += card;
+    });
 }
 
 // =========================================================================

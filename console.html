@@ -1019,6 +1019,7 @@
             <div class="panel-card">
                 <form id="form-videos">
                     <div class="form-row">
+                        
                         <div class="form-group">
                             <label>Título del Trabajo</label>
                             <input type="text" id="vid-titulo" placeholder="Ej: Mantenimiento Avanzado PS4 Pro" required>
@@ -1058,6 +1059,15 @@
                             <input type="file" id="vid-imagenes" accept="image/png, image/jpeg, image/webp" multiple>
                             <small style="color: #94A3B8; font-size: 11px; display: block; margin-top: 5px;"><i class="fa-solid fa-circle-info"></i> Mantené presionada la tecla CTRL para elegir varias fotos.</small>
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categoría del Trabajo</label>
+                        <select id="vid-categoria" required>
+                            <option value="Armado de PCs" selected>Armado de PCs</option>
+                            <option value="Mantenimiento de PCs y Consolas">Mantenimiento de PCs y Consolas</option>
+                            
+                        </select>
                     </div>
 
                     <div class="form-group">
@@ -3442,7 +3452,10 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
 
                 tabla.innerHTML += `
                     <tr>
-                        <td style="color:#fff; font-weight:600;"><i class="fa-solid fa-briefcase" style="color: #facc15; margin-right: 8px;"></i> ${item.titulo}</td>
+                        <td style="color:#fff; font-weight:600;">
+                            <i class="fa-solid fa-briefcase" style="color: #facc15; margin-right: 8px;"></i> ${item.titulo}
+                            <div style="font-size: 11px; color: #00F0FF; margin-top: 4px; font-weight: 500;">${(item.categoria && item.categoria.trim() !== '') ? item.categoria : 'Sin categoría'}</div>
+                        </td>
                         <td style="font-size: 13px; color: #94A3B8;">${item.descripcion}</td>
                         <td>
                             <div style="color: #64748b; font-size: 11px; font-weight: 600; margin-bottom: 4px;">${iconoTipo}</div>
@@ -3496,6 +3509,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
         function prepararEdicionVideo(id) {
             const item = videosActuales.find(v => v.id === id); if (!item) return;
             editandoVidId = id;
+            document.getElementById('vid-categoria').value = (item.categoria && item.categoria.trim() !== '') ? item.categoria : 'Armado de PCs';
             document.getElementById('vid-titulo').value = item.titulo;
             document.getElementById('vid-descripcion').value = item.descripcion;
             videosMantenidos = item.url_video ? item.url_video.split(',').map(v=>v.trim()).filter(v=>v!=='') : [];
@@ -3567,7 +3581,7 @@ await mostrarModalCompresion(`La foto original pesaba ${pesoOriginal} MB y fue r
 
                 const urlFinalVideo = [...videosMantenidos, ...nuevosVideosUrl].join(',');
                 const urlsImagenesFinal = [...imagenesMantenidas, ...nuevasImagenesUrl].join(',');
-                const payload = { titulo: document.getElementById('vid-titulo').value, descripcion: document.getElementById('vid-descripcion').value, url_video: urlFinalVideo, imagenes: urlsImagenesFinal, estado_registro: 'activo' };
+                const payload = { titulo: document.getElementById('vid-titulo').value, categoria: document.getElementById('vid-categoria').value, descripcion: document.getElementById('vid-descripcion').value, url_video: urlFinalVideo, imagenes: urlsImagenesFinal, estado_registro: 'activo' };
 
                 let archivosEliminadosCount = 0;
                 for (let url of videosEnCola) { if (url.includes('supabase.co')) { const file = decodeURIComponent(url.split('?')[0].split('/').pop()); await db.storage.from('videos').remove([file]); archivosEliminadosCount++; } }

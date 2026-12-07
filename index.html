@@ -57,6 +57,7 @@
                 <li><a href="#precios">Precios</a></li>
                 <li><a href="#productos">Tienda</a></li>
                 <!-- NUEVO MENÚ DESPLEGABLE DEV -->
+                 <li><a href="taller.html">Taller</a></li>
                 <li class="dropdown">
                     <!-- El onclick ahora está SOLO en el botón principal -->
                     <a href="javascript:void(0)" class="dropdown-btn">Desarrollo Web <i class="fa-solid fa-chevron-down"></i></a>
@@ -274,29 +275,234 @@
     </section>
 
     <section class="work-videos" id="videos">
-        <span class="section-tag">El taller por dentro</span>
-        <h2 class="reveal">Nuestros Trabajos en Acción</h2>
-        <p class="videos-subtitle">Mirá de cerca cómo cuidamos, limpiamos y potenciamos cada equipo que pasa por nuestras manos.</p>
-        
-        <div class="videos-grid" id="grid-videos">
-            <!-- Loader dinámico -->
-            <div style="grid-column: 1 / -1; text-align: center; color: #00F0FF; padding: 40px;">
-                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 30px; margin-bottom: 15px;"></i>
-                <p>Cargando trabajos recientes...</p>
+        <span class="section-tag">Todo lo que hacemos</span>
+        <h2 class="reveal">Taller, Hardware y Desarrollo Web</h2>
+        <p class="videos-subtitle">Recorré nuestras áreas de trabajo y accedé directo a cada servicio o stock disponible.</p>
+
+        <div class="lei-carousel reveal" id="lei-carousel">
+            <div class="lei-carousel-track" id="lei-carousel-track">
+                <!-- SLIDE 1: TALLER -->
+                <div class="lei-slide">
+                    <img src="assets/img/carrusel/slide-1-taller.jpg" alt="Taller y Armado de PC" loading="lazy">
+                    <div class="lei-slide-overlay">
+                        <div class="lei-slide-content">
+                            <div class="lei-slide-brand">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="7" width="16" height="11" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M6 18L4 23H16L14 18" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="21" y="5" width="8" height="18" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M24 8H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M24 11H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M7 12.5H13M10 9.5V15.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span>Computadoras Lei</span>
+                            </div>
+                            <h3>Taller y Armado de PC</h3>
+                            <p>Soporte Técnico Premium y Ensambles</p>
+                            <a href="taller.html" class="lei-slide-btn">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: NOTEBOOKS -->
+                <div class="lei-slide">
+                    <img src="assets/img/carrusel/slide-2-notebooks.jpg" alt="Notebooks Seleccionadas" loading="lazy">
+                    <div class="lei-slide-overlay">
+                        <div class="lei-slide-content">
+                            <div class="lei-slide-brand">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="7" width="16" height="11" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M6 18L4 23H16L14 18" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="21" y="5" width="8" height="18" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M24 8H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M24 11H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M7 12.5H13M10 9.5V15.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span>Computadoras Lei</span>
+                            </div>
+                            <h3>Notebooks Seleccionadas</h3>
+                            <p>Equipos Premium con Garantía</p>
+                            <a href="notebooks.html" class="lei-slide-btn">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: MEMORIAS RAM -->
+                <div class="lei-slide">
+                    <img src="assets/img/carrusel/slide-3-ram.jpg" alt="Memorias RAM" loading="lazy">
+                    <div class="lei-slide-overlay">
+                        <div class="lei-slide-content">
+                            <div class="lei-slide-brand">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="7" width="16" height="11" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M6 18L4 23H16L14 18" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="21" y="5" width="8" height="18" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M24 8H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M24 11H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M7 12.5H13M10 9.5V15.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span>Computadoras Lei</span>
+                            </div>
+                            <h3>Memorias RAM</h3>
+                            <p>Potenciá tu Multitarea y Rendimiento</p>
+                            <a href="memorias.html?tipo=ram" class="lei-slide-btn">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: DISCOS SSD -->
+                <div class="lei-slide">
+                    <img src="assets/img/carrusel/slide-4-ssd.jpg" alt="Discos SSD y Almacenamiento" loading="lazy">
+                    <div class="lei-slide-overlay">
+                        <div class="lei-slide-content">
+                            <div class="lei-slide-brand">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="7" width="16" height="11" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M6 18L4 23H16L14 18" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="21" y="5" width="8" height="18" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M24 8H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M24 11H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M7 12.5H13M10 9.5V15.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span>Computadoras Lei</span>
+                            </div>
+                            <h3>Discos SSD y Almacenamiento</h3>
+                            <p>Velocidad Extrema de Arranque</p>
+                            <a href="memorias.html?tipo=ssd" class="lei-slide-btn">Ver stock <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: DESARROLLO WEB -->
+                <div class="lei-slide">
+                    <img src="assets/img/carrusel/slide-5-desarrollo.jpg" alt="Desarrollo Web" loading="lazy">
+                    <div class="lei-slide-overlay">
+                        <div class="lei-slide-content">
+                            <div class="lei-slide-brand">
+                                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="7" width="16" height="11" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M6 18L4 23H16L14 18" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="21" y="5" width="8" height="18" rx="1.5" stroke="#00F0FF" stroke-width="2"/>
+                                    <path d="M24 8H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M24 11H26" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round"/>
+                                    <path d="M7 12.5H13M10 9.5V15.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <span>Computadoras Lei</span>
+                            </div>
+                            <h3>Desarrollo Web</h3>
+                            <p>Sitios Rápidos, Cotizadores y Sistemas</p>
+                            <a href="cotizador.html" class="lei-slide-btn">Ver más <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="lei-carousel-arrow prev" id="lei-prev" aria-label="Slide anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="lei-carousel-arrow next" id="lei-next" aria-label="Slide siguiente">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="lei-carousel-dots" id="lei-dots">
+                <button type="button" class="lei-carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+                <button type="button" class="lei-carousel-dot" data-index="1" aria-label="Slide 2"></button>
+                <button type="button" class="lei-carousel-dot" data-index="2" aria-label="Slide 3"></button>
+                <button type="button" class="lei-carousel-dot" data-index="3" aria-label="Slide 4"></button>
+                <button type="button" class="lei-carousel-dot" data-index="4" aria-label="Slide 5"></button>
             </div>
         </div>
+
+        <div style="margin-top: 28px;">
+            <a href="taller.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-screwdriver-wrench"></i> Ver Galería Completa del Taller
+            </a>
+        </div>
+
+        <script>
+            (function () {
+                const track = document.getElementById('lei-carousel-track');
+                const dots = Array.from(document.querySelectorAll('#lei-dots .lei-carousel-dot'));
+                const prevBtn = document.getElementById('lei-prev');
+                const nextBtn = document.getElementById('lei-next');
+                const wrap = document.getElementById('lei-carousel');
+                if (!track || dots.length === 0) return;
+
+                let currentSlide = 0;
+                const totalSlides = dots.length;
+                let timer;
+                let touchStartX = 0;
+
+                function goToSlide(idx) {
+                    currentSlide = (idx + totalSlides) % totalSlides;
+                    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+                }
+
+                function startTimer() {
+                    stopTimer();
+                    timer = setInterval(() => goToSlide(currentSlide + 1), 5500);
+                }
+
+                function stopTimer() {
+                    if (timer) clearInterval(timer);
+                }
+
+                if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentSlide - 1); startTimer(); });
+                if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentSlide + 1); startTimer(); });
+                dots.forEach((dot, i) => dot.addEventListener('click', () => { goToSlide(i); startTimer(); }));
+
+                if (wrap) {
+                    wrap.addEventListener('mouseenter', stopTimer);
+                    wrap.addEventListener('mouseleave', startTimer);
+                    wrap.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; stopTimer(); }, { passive: true });
+                    wrap.addEventListener('touchend', (e) => {
+                        const diff = touchStartX - e.changedTouches[0].clientX;
+                        if (Math.abs(diff) > 45) goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+                        startTimer();
+                    }, { passive: true });
+                }
+
+                startTimer();
+            })();
+        </script>
     </section>
 
     <section class="brands" id="marcas">
         <h3>Especialistas en las principales marcas</h3>
-        <div class="brands-logos-container reveal">
-            <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/asus/ffffff" loading="lazy" alt="ASUS"></div>
-            <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/hp/ffffff" loading="lazy" alt="HP"></div>
-            <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/dell/ffffff" loading="lazy" alt="DELL"></div>
-            <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/lenovo/ffffff" loading="lazy" alt="LENOVO"></div>
-            <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/acer/ffffff" loading="lazy" alt="ACER"></div>
-            <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/msi/ffffff" loading="lazy" alt="MSI"></div>
-            <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/apple/ffffff" loading="lazy" alt="APPLE"></div>
+        <div class="brands-marquee reveal">
+            <div class="brands-marquee-track">
+                <div class="brands-marquee-group">
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/asus/ffffff" loading="lazy" alt="ASUS"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/hp/ffffff" loading="lazy" alt="HP"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/dell/ffffff" loading="lazy" alt="DELL"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/lenovo/ffffff" loading="lazy" alt="LENOVO"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/acer/ffffff" loading="lazy" alt="ACER"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/msi/ffffff" loading="lazy" alt="MSI"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/apple/ffffff" loading="lazy" alt="APPLE"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/amd/ffffff" loading="lazy" alt="AMD"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/intel/ffffff" loading="lazy" alt="INTEL"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/nvidia/ffffff" loading="lazy" alt="NVIDIA"></div>
+                    <div class="brand-logo-item"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20180%2040'%3E%3Ctext%20x='50%25'%20y='55%25'%20dominant-baseline='middle'%20text-anchor='middle'%20fill='%23ffffff'%20font-family='Arial%20Black,Arial,sans-serif'%20font-weight='900'%20font-size='26'%20letter-spacing='1.5'%3EGIGABYTE%3C/text%3E%3C/svg%3E" alt="GIGABYTE"></div>
+                    <div class="brand-logo-item"><img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20180%2040'%3E%3Ctext%20x='50%25'%20y='55%25'%20dominant-baseline='middle'%20text-anchor='middle'%20fill='%23ffffff'%20font-family='Arial%20Black,Arial,sans-serif'%20font-weight='900'%20font-size='27'%20letter-spacing='0.5'%3EKingston%3C/text%3E%3C/svg%3E" alt="KINGSTON"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/playstation/ffffff" loading="lazy" alt="PLAYSTATION"></div>
+                </div>
+                <div class="brands-marquee-group" aria-hidden="true">
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/asus/ffffff" loading="lazy" alt="ASUS"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/hp/ffffff" loading="lazy" alt="HP"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/dell/ffffff" loading="lazy" alt="DELL"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/lenovo/ffffff" loading="lazy" alt="LENOVO"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/acer/ffffff" loading="lazy" alt="ACER"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/msi/ffffff" loading="lazy" alt="MSI"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/apple/ffffff" loading="lazy" alt="APPLE"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/amd/ffffff" loading="lazy" alt="AMD"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/intel/ffffff" loading="lazy" alt="INTEL"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/nvidia/ffffff" loading="lazy" alt="NVIDIA"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/gigabyte/ffffff" loading="lazy" alt="GIGABYTE"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/kingston/ffffff" loading="lazy" alt="KINGSTON"></div>
+                    <div class="brand-logo-item"><img src="https://cdn.simpleicons.org/playstation/ffffff" loading="lazy" alt="PLAYSTATION"></div>
+                </div>
+            </div>
         </div>
     </section>
 
